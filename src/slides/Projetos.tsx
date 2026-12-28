@@ -1,8 +1,8 @@
 /**
  * Seção "Por projeto": dois projetos por slide, como os veículos no deck de
  * mídias contratadas. Cada cartão traz o valor, quanto dele tem entrega, a
- * leitura, o "Ou seja", os itens do plano (plano × entregue) e o selo.
- * Leitura, "Ou seja", custo, nota e rótulo do selo são editáveis.
+ * leitura, o insight, os itens do plano (plano × entregue) e o selo.
+ * Leitura, insight, custo, nota e rótulo do selo são editáveis.
  *
  * Com custo-benefício (2026), o selo do rodapé é o de custo-benefício, como no
  * outro deck; a situação da entrega fica numa pílula pequena ao lado da barra.
@@ -34,12 +34,12 @@ const fontesDe = (p: Projeto) => juntar([...new Set(p.itens.map((i) => i.fonte).
  */
 function useLinhasQueCabem(p: Projeto) {
   const texto = useTexto(`projeto.${p.id}.texto`, p.texto)
-  const ouSeja = useTexto(`projeto.${p.id}.ouSeja`, p.ouSeja)
+  const insight = useTexto(`projeto.${p.id}.ouSeja`, p.insight)
   const e = eficiencia(p)
   const custo = useTexto(`projeto.${p.id}.custo`, e ? textoCusto(e) : '')
   const total = p.itens.length
   const [fontes, setFontes] = useState(0)
-  const chave = `${texto}|${ouSeja}|${custo}|${fontes}`
+  const chave = `${texto}|${insight}|${custo}|${fontes}`
   const [corte, setCorte] = useState({ chave, linhas: total })
   const linhas = corte.chave === chave ? corte.linhas : total
   const ref = useRef<HTMLDivElement>(null)
@@ -109,13 +109,11 @@ function Leitura({ p }: { p: Projeto }) {
         padrao={p.texto}
         style={{ margin: '16px 0 0', fontSize: 15, lineHeight: 1.5, fontWeight: 300, color: 'rgb(245 240 226 / 84%)' }}
       />
-      <Editavel
-        as="p"
-        id={`projeto.${p.id}.ouSeja`}
-        campo={`Ou seja · ${p.nome}`}
-        padrao={p.ouSeja}
-        style={{ margin: '10px 0 0', paddingLeft: 12, borderLeft: '2px solid rgb(226 255 106 / 55%)', fontSize: 15, lineHeight: 1.45, fontWeight: 400, color: 'var(--areia)' }}
-      />
+      {/* o id continua ".ouSeja" para não perder textos já editados */}
+      <p style={{ flexShrink: 0, margin: '10px 0 0', paddingLeft: 12, borderLeft: '2px solid rgb(226 255 106 / 55%)', fontSize: 15, lineHeight: 1.45, fontWeight: 400, color: 'var(--areia)' }}>
+        <span style={{ marginRight: 8, fontSize: 10.5, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--lima)' }}>Insight</span>
+        <Editavel id={`projeto.${p.id}.ouSeja`} campo={`Insight · ${p.nome}`} padrao={p.insight} />
+      </p>
     </>
   )
 }

@@ -71,7 +71,8 @@ export interface Projeto {
   valor: number
   itens: Item[]
   texto: string
-  ouSeja: string
+  /** frase em linguagem do cliente, no bloco "Insight" do cartão (era o "Ou seja") */
+  insight: string
   /** observação extra, só no cartão largo */
   nota?: string
   /** meios no topo do cartão, quando os itens não mostram todos (bônus agrupado) */

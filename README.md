@@ -135,7 +135,7 @@ fica a cargo do banco.
 
 ## Textos
 
-Para editar um texto de leitura (título, leitura do projeto, "Ou seja", selo),
+Para editar um texto de leitura (título, leitura do projeto, insight, selo),
 clique nele com o botão direito. A edição fica neste navegador, na chave
 `deck-projetos-2026:textos`, separada do deck de mídias contratadas, e vale
 só para o ano em tela (o id ganha o ano na frente: `2025.capa.titulo`). Textos

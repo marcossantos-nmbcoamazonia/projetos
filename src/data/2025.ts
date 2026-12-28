@@ -69,7 +69,7 @@ export const levantamento2025: Levantamento = {
       ],
       texto:
         'Mobiliário urbano em Belém e, fora da região, abrigos de ônibus e o aeroporto de Brasília, de maio de 2025 a janeiro de 2026. A Cálix marcou tudo como executado, com 35,5 milhões de impactos estimados, mas não mandou foto nem relatório do veículo.',
-      ouSeja: '*Ou seja,* o maior projeto do ano não tem prova de que foi ao ar, e 44% dele ficou fora da região.',
+      insight: 'O maior projeto do ano não tem prova de que foi ao ar, e 44% dele ficou fora da região.',
     },
     {
       id: 'kallas-25',
@@ -106,7 +106,7 @@ export const levantamento2025: Levantamento = {
       ],
       texto:
         'Mídia em 10 aeroportos da Amazônia Legal, em ciclos mensais a partir de junho de 2025. A agência informou saldo de R$ 681 mil, que passou a rodar em 2026. As fotos que existem, de abril de 2026, mostram Belém e Cuiabá com a peça da Capital de Giro.',
-      ouSeja: '*Ou seja,* nenhum mês de 2025 tem prova de entrega; só um mês do saldo, em duas cidades, tem foto.',
+      insight: 'Nenhum mês de 2025 tem prova de entrega; só um mês do saldo, em duas cidades, tem foto.',
     },
 
     // ---------------------------------------------------------- Pará (Cálix)
@@ -141,7 +141,7 @@ export const levantamento2025: Levantamento = {
       meios: 'Jornal, rádio, TV e internet',
       texto:
         'Cota anual no Grupo RBA: 60 anúncios pagos no jornal, em 11 projetos e cadernos, com rádio, TV, portal e redes de bonificação. Os relatórios do veículo dão a mesma contagem de rádio e TV para todas as emissoras e somam todos os patrocinadores de cada projeto.',
-      ouSeja: '*Ou seja,* dos 60 anúncios pagos, 21 têm comprovante; o resto, a agência diz que saiu, menos cinco rodapés ainda pendentes.',
+      insight: 'Dos 60 anúncios pagos, 21 têm comprovante; o resto, a agência diz que saiu, menos cinco rodapés ainda pendentes.',
     },
     {
       id: 'roma-25',
@@ -167,7 +167,7 @@ export const levantamento2025: Levantamento = {
       ],
       texto:
         'Spots na Roma FM e banners no portal Roma News, de junho de 2025 a março de 2026. O portal tem medição de 14 a 31 de outubro, com 93% das impressões contratadas para o período. A rádio não tem checking.',
-      ouSeja: '*Ou seja,* do portal há prova de duas semanas e meia; da rádio, dois terços do valor, nenhuma.',
+      insight: 'Do portal há prova de duas semanas e meia; da rádio, dois terços do valor, nenhuma.',
     },
     // ---------------------------------------------------- Grupo Liberal (Escala)
     {
@@ -187,7 +187,7 @@ export const levantamento2025: Levantamento = {
       ],
       texto:
         'COP30 e Círio no Grupo Liberal: jornais O Liberal e Amazônia, rádios e portal, de abril a novembro de 2025. A Escala dá tudo como entregue até novembro, mas o painel de janeiro de 2026 ainda tinha R$ 441 mil pendentes, e o jornal desse saldo foi pedido para janeiro e março de 2026.',
-      ouSeja: '*Ou seja,* a agência diz que tudo saiu, mas não mandou nenhuma página publicada, e as datas dos próprios documentos não batem.',
+      insight: 'A agência diz que tudo saiu, mas não mandou nenhuma página publicada, e as datas dos próprios documentos não batem.',
       nota:
         'Pendente no painel de janeiro: 4 páginas no O Liberal, 7 páginas duplas no Amazônia, 12 posts, 12 stories e 5 conteúdos de marca. O relatório fala em 36 anúncios; são 38 (a soma do plano deixa de fora os 2 do Amazônia no Círio). O checking de outubro só tinha 4 anúncios realizados.',
     },
@@ -206,7 +206,7 @@ export const levantamento2025: Levantamento = {
       ],
       texto:
         'Patrocínio do LibTalks, evento de entrevistas do Grupo Liberal, com anúncios no jornal e banners no portal. Segundo a Escala, os anúncios saíram de novembro de 2025 a janeiro de 2026, depois do fim do plano, em 30 de novembro.',
-      ouSeja: '*Ou seja,* a agência informa a mídia paga inteira; do evento e das redes, que vieram de bônus, não há nenhum registro.',
+      insight: 'A agência informa a mídia paga inteira; do evento e das redes, que vieram de bônus, não há nenhum registro.',
     },
     {
       id: 'horizonte-25',
@@ -222,7 +222,7 @@ export const levantamento2025: Levantamento = {
       ],
       texto:
         'Série Horizonte Amazônia na TV Liberal, em cinco sábados, com chamadas em Belém e em seis cidades do interior, e banners e vídeos no G1 Pará. O relatório da Escala repete as quantidades do plano.',
-      ouSeja: '*Ou seja,* a agência informa que tudo foi ao ar; não há comprovante da emissora nem medição do portal.',
+      insight: 'A agência informa que tudo foi ao ar; não há comprovante da emissora nem medição do portal.',
     },
 
     // ------------------------------------------------------ COP30 na TV (Escala)
@@ -242,7 +242,7 @@ export const levantamento2025: Levantamento = {
       ],
       texto:
         'Cobertura da COP30 no Grupo Norte, de 10 de outubro a 30 de novembro: chamadas e comerciais na TV SBT, chamadas na rádio Norte FM, em rede, e banners no Portal Norte. O merchandising prometido na defesa de mídia não tem quantidade.',
-      ouSeja: '*Ou seja,* TV, rádio e portal foram ao ar segundo a agência; nada disso tem comprovante do veículo.',
+      insight: 'TV, rádio e portal foram ao ar segundo a agência; nada disso tem comprovante do veículo.',
     },
     {
       id: 'record-25',
@@ -259,7 +259,7 @@ export const levantamento2025: Levantamento = {
       ],
       texto:
         'Cobertura da COP30 na Record TV Belém, com assinaturas, inserções no Fala Pará, no Balanço Geral e no Cidade Alerta e merchandising ao vivo, de 10 a 30 de novembro. Portal, YouTube e redes vieram de bonificação.',
-      ouSeja: '*Ou seja,* o relatório da Escala repete o plano e diz que tudo foi ao ar, sem comprovante da emissora.',
+      insight: 'O relatório da Escala repete o plano e diz que tudo foi ao ar, sem comprovante da emissora.',
     },
 
     // ------------------------------------------------------------ outros (Escala)
@@ -279,7 +279,7 @@ export const levantamento2025: Levantamento = {
       ],
       texto:
         'Programa Banzeiro da Esperança na Amazon Sat, em oito episódios, com chamadas na CBN Belém e banners no Portal Amazônia, em novembro, durante a COP30. A TV é 92% do valor.',
-      ouSeja: '*Ou seja,* a agência informa que tudo foi ao ar; das redes, que vieram de bônus, só existe a estimativa do plano.',
+      insight: 'A agência informa que tudo foi ao ar; das redes, que vieram de bônus, só existe a estimativa do plano.',
     },
     {
       id: 'nazare-25',
@@ -296,7 +296,7 @@ export const levantamento2025: Levantamento = {
       ],
       texto:
         'Cobertura do Círio na Rede Nazaré, de 18 de setembro a 31 de outubro. Os comerciais de 30 segundos da TV e da rádio aparecem como realizados no checking de outubro; as chamadas e o banner, só no relatório da Escala.',
-      ouSeja: '*Ou seja,* segundo a agência, tudo foi ao ar; a emissora não mandou comprovante.',
+      insight: 'Segundo a agência, tudo foi ao ar; a emissora não mandou comprovante.',
     },
   ],
 }

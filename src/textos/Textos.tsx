@@ -74,9 +74,17 @@ export const ContextoPrefixoTexto = createContext('')
 
 const COM_ANO = /^\d{4}\./
 
+/** O "Ou seja" virou o rótulo "Insight" (28/12/2026): o texto salvo perde esse começo. */
+const OU_SEJA = /^\s*\*?\s*ou seja,?\s*\*?\s*/i
+const semOuSeja = (t: string) => {
+  if (typeof t !== 'string' || !OU_SEJA.test(t)) return t
+  const r = t.replace(OU_SEJA, '')
+  return `${r.charAt(0).toUpperCase()}${r.slice(1)}`
+}
+
 /** Ids sem ano são de antes do seletor, quando o deck só tinha 2026. */
 const comAno = (textos: Record<string, string>): Record<string, string> =>
-  Object.fromEntries(Object.entries(textos).map(([id, t]) => [COM_ANO.test(id) ? id : `2026.${id}`, t]))
+  Object.fromEntries(Object.entries(textos).map(([id, t]) => [COM_ANO.test(id) ? id : `2026.${id}`, semOuSeja(t)]))
 
 const lerLocal = (): Record<string, string> => {
   try {
@@ -84,7 +92,7 @@ const lerLocal = (): Record<string, string> => {
     const v = bruto ? JSON.parse(bruto) : {}
     if (!v || typeof v !== 'object') return {}
     const migrado = comAno(v)
-    if (Object.keys(v).some((id) => !COM_ANO.test(id))) localStorage.setItem(CHAVE_LOCAL, JSON.stringify(migrado))
+    if (JSON.stringify(migrado) !== JSON.stringify(v)) localStorage.setItem(CHAVE_LOCAL, JSON.stringify(migrado))
     return migrado
   } catch {
     return {}

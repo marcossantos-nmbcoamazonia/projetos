@@ -77,7 +77,7 @@ export const levantamento2026: Levantamento = {
       ],
       texto:
         'Cinco painéis de LED em Belém, uma semana por mês. Abril tem fotos no relatório da Capital de Giro; julho e agosto têm book com data e local de cada foto. Nos books, três dos cinco endereços não são os do plano.',
-      ouSeja: '*Ou seja,* três dos quatro meses pagos têm foto, mas só 11% do valor tem números para comparar o preço com outros fornecedores.',
+      insight: 'Três dos quatro meses pagos têm foto, mas só 11% do valor tem números para comparar o preço com outros fornecedores.',
       medidas: [
         // linha do plano da Capital de Giro (a mesma do deck Mídias contratadas). O plano
         // do projeto dá 7.200 inserções para R$ 299.999 (R$ 41,67 cada), conta que não fecha
@@ -99,7 +99,7 @@ export const levantamento2026: Levantamento = {
       ],
       texto:
         'Circuito de mobiliário urbano em Belém, de abril a junho. As fotos de abril estão no relatório de comprovação da Capital de Giro. Apesar do nome da proposta, o plano não tem faces em São Paulo.',
-      ouSeja: '*Ou seja,* pagamos um pouco menos que a média dos fornecedores, mas dos três meses pagos só o primeiro tem prova de que foi ao ar.',
+      insight: 'Pagamos um pouco menos que a média dos fornecedores, mas dos três meses pagos só o primeiro tem prova de que foi ao ar.',
       medidas: [
         // fluxo estimado do plano do projeto (29 faces). O deck Mídias contratadas usou a
         // linha da Capital de Giro (51.011.064 impactos para R$ 141.708), que não bate com este plano
@@ -121,7 +121,7 @@ export const levantamento2026: Levantamento = {
       ],
       texto:
         'Painéis de LED nas ruas de Belém, de abril a julho, e telas em prédios comerciais de São Paulo. As fotos de abril estão no relatório de comprovação da Capital de Giro, campanha em que esse mês foi usado.',
-      ouSeja: '*Ou seja,* pagamos o preço médio dos fornecedores, mas dos quatro meses em Belém só um tem prova de que foi ao ar.',
+      insight: 'Pagamos o preço médio dos fornecedores, mas dos quatro meses em Belém só um tem prova de que foi ao ar.',
       medidas: [
         // fluxo estimado do plano: 8.051.547 em Belém + 1.501.595 em São Paulo
         { rotulo: 'Painéis e telas', meio: 'ooh', valor: 281985.54, unidade: 'impactos', quantidade: 9553142, origem: 'plano de mídia' },
@@ -142,7 +142,7 @@ export const levantamento2026: Levantamento = {
       ],
       texto:
         'Mídia em aeroportos, por seis semanas a partir de abril. Altamira estava na proposta e saiu do plano. Carajás e Marabá entraram nas campanhas de Agronegócio e Custeio.',
-      ouSeja: '*Ou seja,* pagamos um pouco acima do preço médio dos fornecedores, mas só o aeroporto de Cuiabá tem foto.',
+      insight: 'Pagamos um pouco acima do preço médio dos fornecedores, mas só o aeroporto de Cuiabá tem foto.',
       medidas: [
         // total de inserções do plano do projeto. O deck Mídias contratadas usou 115.524,
         // que é o fluxo estimado de pessoas, como se fossem inserções
@@ -167,7 +167,7 @@ export const levantamento2026: Levantamento = {
       ],
       texto:
         'O valor pago é todo de jornal. Rádio, TV, portal e redes vieram de bonificação: rádio e TV foram ao ar por inteiro, segundo a Cálix; portal, edição digital e redes não têm números.',
-      ouSeja: '*Ou seja,* tudo o que o banco pagou tem comprovante; só parte do bônus ficou sem registro.',
+      insight: 'Tudo o que o banco pagou tem comprovante; só parte do bônus ficou sem registro.',
       // só jornal pago: sem tiragem para comparar, o selo é "Entrega comprovada"
       medidas: [],
     },
@@ -192,7 +192,7 @@ export const levantamento2026: Levantamento = {
       ],
       texto:
         'Banners no portal DOL de maio a julho, usados na campanha de Custeio. O relatório de entrega da Escala cobre de 08/05 a 30/09. É deste projeto o relatório do DOL, e não do Projeto Diário do Pará, ao lado.',
-      ouSeja: '*Ou seja,* o veículo diz que entregou o combinado, mas pagamos muito mais caro que em portais parecidos.',
+      insight: 'O veículo diz que entregou o combinado, mas pagamos muito mais caro que em portais parecidos.',
       medidas: [
         // relatório do veículo (previsto 442.741). Grupo nacional, como o DOL no deck Mídias contratadas
         { rotulo: 'Portal DOL', meio: 'internet', valor: 202449.68, unidade: 'impressoes', quantidade: 442363, contratado: 442741, ctr: 378 / 442363, grupo: 'nacional', origem: 'relatório do veículo' },
@@ -215,7 +215,7 @@ export const levantamento2026: Levantamento = {
       ],
       texto:
         'Patrocínio do festival no SBT do Amazonas, com chamadas, transmissão e cobertura em Parintins, e apoio na rádio Liga FM e no portal NC News. A planilha de veiculação da Cálix repete o plano aprovado, item por item.',
-      ouSeja: '*Ou seja,* tudo foi ao ar, segundo a agência; a inserção de TV saiu mais cara que a média, mas inclui a transmissão do festival.',
+      insight: 'Tudo foi ao ar, segundo a agência; a inserção de TV saiu mais cara que a média, mas inclui a transmissão do festival.',
       medidas: [
         { rotulo: 'SBT Norte Amazonas', meio: 'tv', valor: 271777.36, unidade: 'insercoes', quantidade: 249, origem: 'planilha de veiculação da agência' },
         { rotulo: 'Rádio Liga FM', meio: 'radio', valor: 10222.64, unidade: 'insercoes', quantidade: 226, origem: 'planilha de veiculação da agência' },
@@ -244,7 +244,7 @@ export const levantamento2026: Levantamento = {
       ],
       texto:
         'Festival de Parintins na Amazon Sat, com chamadas e vinhetas, e banners no Portal Amazônia. Na TV, faltaram as cinco vinhetas do Amazon Sat News. A produção, de R$ 8,3 mil, foi paga à parte.',
-      ouSeja: '*Ou seja,* a TV foi ao ar quase inteira, segundo a agência, a um preço um pouco acima da média; do portal não há registro.',
+      insight: 'A TV foi ao ar quase inteira, segundo a agência, a um preço um pouco acima da média; do portal não há registro.',
       medidas: [
         { rotulo: 'TV Amazon Sat', meio: 'tv', valor: 89061.94, unidade: 'insercoes', quantidade: 146, origem: 'plano de mídia' },
       ],
@@ -267,7 +267,7 @@ export const levantamento2026: Levantamento = {
       ],
       texto:
         'Spots na Roma FM e banners no portal Roma News, de agosto a dezembro. A veiculação da rádio é informada pela Cálix. A única medição do portal é de abril, de outra compra, antes do projeto.',
-      ouSeja: '*Ou seja,* a rádio foi ao ar por inteiro e saiu mais barata que a média das emissoras; o portal não tem nenhum registro.',
+      insight: 'A rádio foi ao ar por inteiro e saiu mais barata que a média das emissoras; o portal não tem nenhum registro.',
       medidas: [
         { rotulo: 'Roma FM', meio: 'radio', valor: 42691.27, unidade: 'insercoes', quantidade: 500, origem: 'planilha de veiculação da agência' },
       ],
@@ -295,7 +295,7 @@ export const levantamento2026: Levantamento = {
       meios: 'TV, jornal, rádio e internet',
       texto:
         'Pacotes do Círio com Diário do Pará, O Liberal e SBT, mais bônus em rádio, portais e ações; custaram de 26% a 70% menos que a mídia avulsa, segundo a Escala.',
-      ouSeja: '*Ou seja,* o jornal está comprovado; a TV do SBT, um terço do valor, foi ao ar segundo a agência, perto do preço médio dos canais.',
+      insight: 'O jornal está comprovado; a TV do SBT, um terço do valor, foi ao ar segundo a agência, perto do preço médio dos canais.',
       medidas: [
         { rotulo: 'SBT Pará', meio: 'tv', valor: 150400, unidade: 'insercoes', quantidade: 297, origem: 'plano de mídia' },
       ],
@@ -317,7 +317,7 @@ export const levantamento2026: Levantamento = {
       ],
       texto:
         'Banners no portal OLiberal de maio a setembro, usados nas campanhas de Agronegócio e Capital de Giro. A medição dos portais registrou 7,9 milhões de impressões, mais que os 6,2 milhões comprados; o relatório da Escala soma 5,46 milhões.',
-      ouSeja: '*Ou seja,* entregou mais que o comprado, a um preço menor que o de portais parecidos, mas o anúncio foi menos visto e menos clicado que a média.',
+      insight: 'Entregou mais que o comprado, a um preço menor que o de portais parecidos, mas o anúncio foi menos visto e menos clicado que a média.',
       medidas: [
         { rotulo: 'Portal OLiberal', meio: 'internet', valor: 194194.98, unidade: 'impressoes', quantidade: 7897900, contratado: 6200000, va: 0.427476, ctr: 0.000257, grupo: 'nacional', origem: 'medição dos portais' },
       ],
@@ -337,7 +337,7 @@ export const levantamento2026: Levantamento = {
       ],
       texto:
         'Cobertura do Círio na Rede Nazaré, de 18 de setembro a 20 de outubro: comerciais e chamadas na TV e na rádio Nazaré FM e banner no portal. O relatório da Escala repete as quantidades do plano.',
-      ouSeja: '*Ou seja,* cada inserção saiu mais barata que a média, mas só a agência informa a entrega e não há dado de audiência.',
+      insight: 'Cada inserção saiu mais barata que a média, mas só a agência informa a entrega e não há dado de audiência.',
       medidas: [
         { rotulo: 'TV Nazaré', meio: 'tv', valor: 52104.5, unidade: 'insercoes', quantidade: 315, origem: 'relatório de entrega da agência' },
         { rotulo: 'Rádio Nazaré FM', meio: 'radio', valor: 15910.21, unidade: 'insercoes', quantidade: 315, origem: 'relatório de entrega da agência' },
@@ -365,7 +365,7 @@ export const levantamento2026: Levantamento = {
       meios: 'TV, rádio e internet',
       texto:
         'Carnaval de 14 a 28 de fevereiro, na campanha da Maquininha: TVs Globo do Amazonas, Acre, Amapá, Rondônia e Roraima, rádio CBN Manaus e portal Globo.com. Não há plano nem pedido de inserção na pasta, só o relatório de entregas da Escala.',
-      ouSeja: '*Ou seja,* as inserções e o portal saíram mais baratos que a média, mas só a agência informa a entrega e não há plano para conferir.',
+      insight: 'As inserções e o portal saíram mais baratos que a média, mas só a agência informa a entrega e não há plano para conferir.',
       medidas: [
         { rotulo: 'TVs Globo', meio: 'tv', valor: 101370.57, unidade: 'insercoes', quantidade: 545, origem: 'relatório de entrega da agência' },
         { rotulo: 'Globo.com', meio: 'internet', valor: 35483.56, unidade: 'impressoes', quantidade: 1352596, grupo: 'nacional', origem: 'relatório de entrega da agência' },
