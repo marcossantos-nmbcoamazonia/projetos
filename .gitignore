@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+*.local
+tsconfig.tsbuildinfo
+
+# Os arquivos de origem (planos, comprovações, relatórios) ficam na pasta
+# "Projetos 2025-2026", fora do repositório: alguns planos têm e-mails e
+# telefones de contato dos veículos. O deck só leva os números já conferidos,
+# em src/data/projetos.ts. Se alguém copiar um plano para cá, ele não sobe.
+*.xlsx
+*.xls
+*.pdf
+*.msg
+*.eml
