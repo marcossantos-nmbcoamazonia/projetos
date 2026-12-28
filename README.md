@@ -143,10 +143,28 @@ editados antes do seletor de ano passaram para 2026. Também
 pode ir para a aba "Textos" de uma planilha, se `VITE_TEXTOS_PLANILHA` estiver
 definida em `.env.local`. Trechos entre `*asteriscos*` saem em destaque.
 
+## Relatório em planilha
+
+`Relatório dos projetos 2025-2026.xlsx` traz, para cada projeto, veículo ou
+grupo, campanhas que veicularam, período, valor, bonificações e entregas, com
+abas de resumo, detalhe por veículo e pendências. Itens, valores e situação vêm
+dos mesmos dados do deck. Grupo, campanhas, datas, bonificações e fontes estão
+em `scripts/relatorio_projetos.py`, que também tem três projetos de 2026 que
+ficam fora do deck (JCDecaux · Círio 2026, Proposta Legacy e Aeroportos Kallas ·
+2º semestre). Para gerar de novo:
+
+```
+python scripts/relatorio_projetos.py
+```
+
+A planilha sai com fórmulas sem valor calculado; abrir no Excel e salvar
+calcula os totais.
+
 ## Estrutura
 
 | Pasta ou arquivo | O que tem |
 |---|---|
+| `scripts/relatorio_projetos.py`, `scripts/exportar-projetos.mjs` | Relatório em planilha (ver acima) e exportação dos dados do deck em JSON. |
 | `src/data/2025.ts`, `src/data/2026.ts` | Levantamento de cada ano: projetos, itens, textos, ordem dos pares. |
 | `src/data/projetos.ts` | Tipos e contas (partes do valor, selo, por meio). |
 | `src/data/eficiencia.ts` | Custo-benefício: régua do deck Mídias contratadas, regras e textos. |

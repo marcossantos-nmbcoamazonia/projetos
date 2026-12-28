@@ -151,8 +151,9 @@ export function somar(lista: Partes[]): Partes {
 }
 
 /**
- * Partes do projeto, na escala do valor do controle. Os itens somam o plano
- * (no máximo alguns centavos de diferença); a proporção é aplicada ao valor.
+ * Partes do projeto, na escala do valor do controle. Os itens somam o plano,
+ * que em quatro projetos de 2025 não bate com o controle (Kallas, Diário do
+ * Pará, Grupo Roma e Horizonte); a proporção é aplicada ao valor.
  */
 export function partesProjeto(p: Projeto): Partes {
   const s = somar(p.itens.map(partesItem))
