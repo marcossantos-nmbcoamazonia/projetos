@@ -14,11 +14,10 @@ internet, os números vêm da medição dos portais e dos relatórios de entrega
 projeto ainda no período de veiculação fica Em execução. Todos os veículos
 saíram recomendados para recontratação.
 
-Dois projetos de 2026 entram só no relatório, não no deck (decisão do usuário
-em 28/12/2026): Proposta Legacy e Aeroportos Kallas · 2º semestre. O Kallas 2S
-usa o plano de mídia de 19/08/2026 (7 aeroportos, 19/08/2026 a 31/01/2027) e é
-comparado só com aeroportos. O JCDecaux · Círio entrou no deck em 29/12/2026,
-em execução: o bônus de novembro passou para o Fim de Ano. A campanha Fim de
+A Proposta Legacy entra só no relatório, não no deck. Em 29/12/2026 o
+JCDecaux · Círio (em execução: o bônus de novembro passou para o Fim de Ano)
+e o Kallas do 2º semestre (plano de 19/08/2026, 7 aeroportos, em execução até
+31/01/2027, comparado só com aeroportos) passaram para o deck. A campanha Fim de
 Ano · Manifesto tem seção própria no deck e não entra aqui (não é projeto).
 
     python -X utf8 scripts/relatorio_projetos.py ["saída.xlsx"]
@@ -138,6 +137,15 @@ CAMPOS = {
         tabela=227157.50,
         fontes='Plano aprovado do Círio (16/09/2026): telas, faces, impactos e valores. Plano do Fim de Ano da Cálix (22/12/2026): datas do bônus.',
     ),
+    'kallas-2s': dict(
+        grupo='Kallas',
+        campanhas='Aeroportos do 2º semestre de 2026, com peças estáticas e digitais nos desembarques. De novembro a janeiro, as peças levam a campanha Fim de Ano · Manifesto.',
+        periodo='19/08/2026 a 31/01/2027 (R$ 49.473,68 por mês)',
+        bonif='Nenhuma no plano.',
+        fontes='Plano de mídia do projeto, versão 2 (19/08/2026): peças, praças, fluxo de passageiros e valores. Por praça: Belém R$ 103.390,05 (3 peças), Cuiabá R$ 42.300, Macapá R$ 39.480, Manaus R$ 36.660, São Luís R$ 28.200, Porto Velho R$ 24.252 e Palmas R$ 22.560. '
+               'O plano compara o pacote com as mesmas peças avulsas: R$ 994.322,95 em seis meses, contra R$ 296.842,05 do projeto. '
+               'Passageiros para o custo: fluxo mensal somando as peças (1,74 milhão por mês), como no projeto de 2025. Fim de Ano: plano da Escala de 26/11/2026.',
+    ),
     'carnaval-26': dict(
         grupo='Rede Amazônica (TVs Amazonas, Acre, Amapá, Rondônia e Roraima e Rádio CBN Manaus) e Globo (Globo.com)',
         campanhas='Maquininha.',
@@ -247,37 +255,6 @@ EXTRAS_2026 = [
             periodo='27/03 a 30/06/2026 (45 dias por painel)',
             bonif='Nenhuma no plano.',
             fontes='Plano geral de campanhas, controle dos projetos do 1º semestre e relatório do veículo. Não está no deck.',
-        ),
-    ),
-    # Plano de mídia do projeto, versão 2 (19/08/2026): 9 peças em 7 aeroportos,
-    # as mesmas nos seis meses, R$ 49.473,68 por mês (desembolso). Passageiros:
-    # fluxo mensal do plano somando as peças (1.735.699; 1.071.147 contando cada
-    # aeroporto uma vez), × 6 meses: a mesma conta do Kallas 2025 na régua.
-    dict(
-        id='kallas-2s-26', nome='Aeroportos Kallas · 2º semestre', agencia='Escala',
-        praca='Belém, Manaus, São Luís, Cuiabá, Porto Velho, Palmas e Macapá', valor=296842.05, situacao='em-execucao',
-        itens=[
-            dict(rotulo='Belém · 3 peças', meioRotulo='Mídia exterior', valor=103390.05, plano='porta adesivada (2 faces) e painel digital no desembarque, 6 meses', entregue='em execução até 31/01/2027'),
-            dict(rotulo='Manaus · painel premium', meioRotulo='Mídia exterior', valor=36660.00, plano='sala de desembarque, 6 meses', entregue='em execução até 31/01/2027'),
-            dict(rotulo='Cuiabá · vídeo wall', meioRotulo='Mídia exterior', valor=42300.00, plano='sala de desembarque, 6 meses', entregue='em execução até 31/01/2027'),
-            dict(rotulo='São Luís · backlight', meioRotulo='Mídia exterior', valor=28200.00, plano='saguão de desembarque, 6 meses', entregue='em execução até 31/01/2027'),
-            dict(rotulo='Macapá · porta adesivada', meioRotulo='Mídia exterior', valor=39480.00, plano='saguão de desembarque, 6 meses', entregue='em execução até 31/01/2027'),
-            dict(rotulo='Porto Velho · porta adesivada', meioRotulo='Mídia exterior', valor=24252.00, plano='saguão de desembarque, 6 meses', entregue='em execução até 31/01/2027'),
-            dict(rotulo='Palmas · painel premium', meioRotulo='Mídia exterior', valor=22560.00, plano='saguão de desembarque, 6 meses', entregue='em execução até 31/01/2027'),
-        ],
-        rotuloCusto='Aeroportos',
-        passageiros=1735699 * 6,
-        execucao='Em execução até 31/01/2027 (seis meses de veiculação, desde 19/08/2026).',
-        visibilidade='9 peças nos desembarques de 7 aeroportos da Amazônia Legal, com fluxo de 1,07 milhão de passageiros por mês nesses aeroportos, de agosto de 2026 a janeiro de 2027.',
-        insight='Sete aeroportos da região por seis meses, com custo por passageiro abaixo do projeto de 2025 (R$ 28,50 contra R$ 52,84 por mil) e 70% abaixo do preço das mesmas peças compradas avulsas.',
-        campos=dict(
-            grupo='Kallas',
-            campanhas='Planejamento de aeroportos do 2º semestre de 2026: peças estáticas e digitais nos desembarques.',
-            periodo='19/08/2026 a 31/01/2027 (R$ 49.473,68 por mês)',
-            bonif='Nenhuma no plano.',
-            fontes='Plano de mídia do projeto, versão 2 (19/08/2026): peças, praças, fluxo de passageiros e valores. '
-                   'O plano compara o pacote com as mesmas peças avulsas: R$ 994.322,95 em seis meses, contra R$ 296.842,05 do projeto. '
-                   'Passageiros para o custo: fluxo mensal somando as peças (1,74 milhão por mês), como no projeto de 2025. Não está no deck.',
         ),
     ),
 ]
@@ -546,7 +523,7 @@ def aba_resumo(wb, anos, fins, regua):
          f'Aeroportos só contra aeroportos: {aeroporto} por mil passageiros, mediana das compras da Kallas, da JCDecaux em Brasília e da Gol Mídia. Jornal não entra: não há régua de preço por tiragem.'),
         'Recomendação: todos os veículos cumpriram o que foi contratado e estão recomendados para recontratação; os ajustes sugeridos, quando há, estão na coluna Leitura.',
         'Bonificações: itens do plano com valor zero ou marcados como bonificação. O valor de tabela aparece quando o plano soma; não é dinheiro pago.',
-        '2026 inclui Proposta Legacy e Aeroportos Kallas · 2º semestre, que não estão no deck Projetos regionais. Fora do escopo: campanhas (o Fim de Ano · Manifesto tem seção própria no deck, fora dos totais), projetos nacionais e o Climate Protection Fórum.',
+        '2026 inclui a Proposta Legacy, que não está no deck Projetos regionais. Fora do escopo: campanhas (o Fim de Ano · Manifesto tem seção própria no deck, fora dos totais), projetos nacionais e o Climate Protection Fórum.',
         'Abas: Projetos 2025 e Projetos 2026 (uma linha por projeto) e Detalhe por veículo (uma linha por item do plano).',
     ]
     rr = r + 3

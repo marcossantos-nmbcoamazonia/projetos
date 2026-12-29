@@ -6,7 +6,7 @@ contra a mediana do grupo e a recomendação de recontratação. Usa a mesma bas
 e o mesmo visual do deck "Mídias contratadas 2026".
 
 Na capa você escolhe o ano (2025 ou 2026) e o deck inteiro passa a mostrar
-aquele ano: 11 projetos em 2025, 14 em 2026 (e, em 2026, a seção da
+aquele ano: 11 projetos em 2025, 15 em 2026 (e, em 2026, a seção da
 campanha Fim de Ano · Manifesto). O PDF (tecla P) sai só com o
 ano escolhido, com o nome "Projetos regionais 2025" ou "… 2026", e sem os
 botões. O ano também vai no link (`?ano=2025`).
@@ -56,8 +56,9 @@ Regras de 29/12/2026 (pedido do usuário), que substituem a comprovação:
   relatórios de entrega, e entram nas contas de custo.
 - **Em execução**: projeto ainda no período de veiculação ganha a pílula
   "Em execução" e uma observação no cartão (em 2026, o Roma · Andando pelo
-  Pará, até 31/12, e o JCDecaux · Círio, até 11/01/2027: o Círio veiculou e
-  o bônus de novembro passou para o Fim de Ano).
+  Pará, até 31/12; o JCDecaux · Círio, até 11/01/2027, porque o Círio
+  veiculou e o bônus de novembro passou para o Fim de Ano; e os Aeroportos ·
+  Kallas do 2º semestre, até 31/01/2027, com o plano de 19/08/2026).
 - **Saldo**: aparece no cartão do projeto de 2025 que tem saldo (Kallas
   R$ 680.707,60, Grupo Liberal R$ 440.607,06 e Grupo Roma R$ 59.566,32), com o
   que foi feito dele em 2026.
@@ -108,7 +109,8 @@ dividido pelo que custaria pagando a mediana do grupo nas mesmas quantidades
 - **Aeroportos só contra aeroportos**: são mais caros que a mídia de rua. A
   mediana é a das três compras de aeroporto: Kallas 2025, JCDecaux no
   aeroporto de Brasília e Gol Mídia, por mil passageiros (R$ 2.110). O fluxo
-  da Gol é 103.524, sem os 12.000 de Altamira, que saiu do plano.
+  da Gol é 103.524, sem os 12.000 de Altamira, que saiu do plano. O Kallas do
+  2º semestre de 2026 é comparado com essa mediana, mas não entra nela.
 - **Jornal**: fica fora, porque não há régua de preço por tiragem.
 - **Fora do gráfico do resumo**: projeto em que a parte comparável é menor que
   10% do valor (Banzeiro, só a rádio) ou que não tem quantidade (só jornal).
@@ -139,10 +141,8 @@ custo ÷ mediana do grupo, recomendação e leitura. Tem abas de resumo, uma por
 ano e o detalhe por veículo. Itens, valores, situação, visibilidade, custo e
 leitura vêm dos mesmos dados do deck. Grupo por extenso, campanhas, datas,
 bonificações e fontes estão em `scripts/relatorio_projetos.py`, que também
-tem dois projetos de 2026 fora do deck (Proposta Legacy e Aeroportos Kallas ·
-2º semestre, este em execução até 31/01/2027, com as peças, praças e
-passageiros do plano de 19/08/2026). A campanha Fim de Ano não entra na
-planilha: não é projeto. Para gerar de novo:
+tem um projeto de 2026 fora do deck, a Proposta Legacy. A campanha Fim de
+Ano não entra na planilha: não é projeto. Para gerar de novo:
 
 ```
 python -X utf8 scripts/relatorio_projetos.py

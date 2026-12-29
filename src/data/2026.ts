@@ -13,12 +13,15 @@
  *     Nazaré 2026 e o Carnaval Amazônico;
  *   - (29/12) tudo o que não está em execução foi faturado e está entregue.
  *     Na internet, a entrega mostra os números da medição ou do relatório.
- *     Em execução: o Roma (até 31/12) e o Projeto JCDecaux. Todos saem
+ *     Em execução: o Roma (até 31/12), o Projeto JCDecaux e o Kallas do 2º
+ *     semestre (até 31/01/2027). Todos saem
  *     recomendados; os pontos de ajuste ficam no insight, sem apontar o dedo;
  *   - (29/12) entra o Projeto JCDecaux: comprado para o Círio, veiculou, e o
  *     bônus de novembro foi passado para o Fim de Ano (22 a 28/12 e 5 a
  *     11/01), por isso segue em execução. A campanha Fim de Ano · Manifesto
- *     ganha seção própria depois dos projetos, fora dos totais (`campanhas`).
+ *     ganha seção própria depois dos projetos, fora dos totais (`campanhas`);
+ *   - (29/12) entra o Kallas do 2º semestre (plano de 19/08/2026), que antes
+ *     estava só na planilha: o usuário esperava vê-lo no deck.
  *
  * Custo × mediana (custo.ts): as quantidades estão em `medidas`. No Ultra OOH
  * os dois planos não batem, e fica a linha da Capital de Giro (11% do valor).
@@ -35,22 +38,23 @@ export const levantamento2026: Levantamento = {
   levantadoEm: '2026-12-29T12:00:00-03:00',
   periodo: 'Fevereiro de 2026 a janeiro de 2027',
   notaNumeros:
-    'Patrocínios e propostas fechados com veículos de sete estados da Amazônia Legal (Pará, Amazonas, Mato Grosso, Acre, Amapá, Rondônia e Roraima), de fevereiro de 2026 a janeiro de 2027. Fora da região, só as telas da Eletromídia em São Paulo (R$ 16 mil). A campanha Fim de Ano · Manifesto tem seção própria e fica fora destes números.',
+    'Patrocínios e propostas com mídia nos nove estados da Amazônia Legal, de fevereiro de 2026 a janeiro de 2027. Fora da região, só as telas da Eletromídia em São Paulo (R$ 16 mil). A campanha Fim de Ano · Manifesto tem seção própria e fica fora destes números.',
   notaMeios: 'Mídia exterior inclui painéis de LED, mobiliário urbano e aeroportos.',
   /**
-   * Mídia exterior, os dois Diário do Pará lado a lado (para não confundir um
-   * com o outro), os portais de Belém (O Liberal e Roma), Parintins, os dois do
-   * Círio e, por fim, o Carnaval e o Projeto JCDecaux, que leva à seção da
-   * campanha Fim de Ano.
+   * Mídia exterior (os dois aeroportos lado a lado, comparáveis entre si), os
+   * dois Diário do Pará lado a lado (para não confundir um com o outro), os
+   * portais de Belém (O Liberal e Roma), Parintins, os dois do Círio e, por
+   * fim, o Carnaval, sozinho no cartão largo, antes da seção da campanha.
    */
   ordem: [
     ['ultra', 'jcdecaux'],
-    ['eletromidia', 'gol'],
+    ['eletromidia', 'jcdecaux-cirio'],
+    ['gol', 'kallas-2s'],
     ['projeto-diario', 'proposta-diario'],
     ['proposta-liberal', 'roma'],
     ['norte-bumbas', 'rede-amazonica'],
     ['regionais-cirio', 'nazare-26'],
-    ['carnaval-26', 'jcdecaux-cirio'],
+    ['carnaval-26'],
   ],
   projetos: [
     // ------------------------------------------------ mídia exterior (Cálix)
@@ -146,6 +150,41 @@ export const levantamento2026: Levantamento = {
         // fluxo estimado no período, por aeroporto: Cuiabá 24.924, Carajás 34.800 e Marabá
         // 43.800 (o total do plano, 115.524, inclui os 12.000 de Altamira, que saiu)
         { rotulo: 'Aeroportos', meio: 'ooh', valor: 258315.94, unidade: 'impactos', quantidade: 103524, grupo: 'aeroporto', origem: 'plano de mídia' },
+      ],
+    },
+
+    // --------------------------------- incluído em 29/12/2026 (Kallas 2º semestre)
+    // Plano de mídia do projeto, versão 2 (19/08/2026, Escala): 9 peças em 7
+    // aeroportos, as mesmas nos seis meses, R$ 49.473,68 por mês (desembolso).
+    // Passageiros para o custo: fluxo mensal do plano somando as peças
+    // (1.735.699; 1.071.147 contando cada aeroporto uma vez) × 6 meses, a mesma
+    // conta do Kallas 2025. O pacote sai a R$ 296.842,05 contra R$ 994.322,95
+    // das mesmas peças a preço avulso. De novembro a janeiro as peças levam o
+    // Fim de Ano · Manifesto (o plano da Escala lista R$ 148.421,03 da Kallas
+    // como projeto já aprovado). O plano não diz o que rodou de agosto a outubro.
+    {
+      id: 'kallas-2s',
+      nome: 'Aeroportos · Kallas',
+      nomeControle: 'Aeroportos Kallas - 2S',
+      agencia: 'Escala',
+      grupo: 'Kallas',
+      campanha: 'Aeroportos do 2º semestre e Fim de Ano',
+      praca: '7 aeroportos',
+      periodo: 'ago a jan/27',
+      valor: 296842.05,
+      itens: [
+        { rotulo: 'Belém · 3 peças', meio: 'ooh', valor: 103390.05, plano: 'portas adesivadas e painel digital, 6 meses', entregue: 'até 31/01', situacao: 'em-execucao' },
+        { rotulo: 'Cuiabá e Manaus', meio: 'ooh', valor: 78960, plano: 'vídeo wall e painel premium, 6 meses', entregue: 'até 31/01', situacao: 'em-execucao' },
+        { rotulo: 'Macapá e Porto Velho', meio: 'ooh', valor: 63732, plano: 'portas adesivadas, 6 meses', entregue: 'até 31/01', situacao: 'em-execucao' },
+        { rotulo: 'São Luís e Palmas', meio: 'ooh', valor: 50760, plano: 'backlight e painel premium, 6 meses', entregue: 'até 31/01', situacao: 'em-execucao' },
+      ],
+      visibilidade: '9 peças nos desembarques de 7 aeroportos da Amazônia Legal, com fluxo de 1,07 milhão de passageiros por mês, de agosto de 2026 a janeiro de 2027.',
+      insight:
+        'Sete aeroportos da região por seis meses, com o menor custo por passageiro entre as compras de aeroporto do banco. Comprado como projeto, o pacote saiu 70% abaixo do preço das mesmas peças avulsas.',
+      recomendacao: 'recomendado',
+      execucao: 'Em execução até 31/01/2027: seis meses de veiculação, desde 19/08/2026. De novembro a janeiro, as peças levam a campanha Fim de Ano · Manifesto.',
+      medidas: [
+        { rotulo: 'Aeroportos', meio: 'ooh', valor: 296842.05, unidade: 'impactos', quantidade: 1735699 * 6, grupo: 'aeroporto', origem: 'plano de mídia' },
       ],
     },
 
