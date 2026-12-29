@@ -16,7 +16,8 @@ saíram recomendados para recontratação.
 
 Três projetos de 2026 entram só no relatório, não no deck (decisão do usuário
 em 28/12/2026): JCDecaux · Círio 2026, Proposta Legacy e Aeroportos Kallas ·
-2º semestre.
+2º semestre. O Kallas 2S usa o plano de mídia de 19/08/2026 (7 aeroportos,
+19/08/2026 a 31/01/2027) e é comparado só com aeroportos.
 
     python -X utf8 scripts/relatorio_projetos.py ["saída.xlsx"]
 """
@@ -159,7 +160,7 @@ CAMPOS = {
     'roma-25': dict(
         grupo='Grupo Roma: Roma FM e portal Roma News',
         campanhas='Projeto anual de rádio e portal, com temas indicados pelo banco.',
-        periodo='Junho de 2025 a agosto de 2026 (o saldo seguiu até agosto)',
+        periodo='Junho de 2025 a 30/03/2026 (o saldo foi usado até março de 2026)',
         bonif='Roma News: 12 publicações em destaque e 12 matérias com tema do banco, 48 stories e 12 posts no Instagram. Roma FM: 12 entrevistas ao vivo de 5 minutos, 48 stories e 12 posts.',
         tabela=204000.00,
         fontes='Plano aprovado (28/04/2025), painel de controle da Cálix e medição do portal de 14 a 31 de outubro.',
@@ -257,21 +258,35 @@ EXTRAS_2026 = [
             fontes='Plano geral de campanhas, controle dos projetos do 1º semestre e relatório do veículo. Não está no deck.',
         ),
     ),
+    # Plano de mídia do projeto, versão 2 (19/08/2026): 9 peças em 7 aeroportos,
+    # as mesmas nos seis meses, R$ 49.473,68 por mês (desembolso). Passageiros:
+    # fluxo mensal do plano somando as peças (1.735.699; 1.071.147 contando cada
+    # aeroporto uma vez), × 6 meses: a mesma conta do Kallas 2025 na régua.
     dict(
-        id='kallas-2s-26', nome='Aeroportos Kallas · 2º semestre', agencia='Escala', praca='aeroportos da região', valor=296842.05, situacao='em-execucao',
+        id='kallas-2s-26', nome='Aeroportos Kallas · 2º semestre', agencia='Escala',
+        praca='Belém, Manaus, São Luís, Cuiabá, Porto Velho, Palmas e Macapá', valor=296842.05, situacao='em-execucao',
         itens=[
-            dict(rotulo='Aeroportos', meioRotulo='Mídia exterior', valor=296842.05, plano='mídia em aeroportos, 2º semestre', entregue='até 31/12', situacao='em-execucao'),
+            dict(rotulo='Belém · 3 peças', meioRotulo='Mídia exterior', valor=103390.05, plano='porta adesivada (2 faces) e painel digital no desembarque, 6 meses', entregue='em execução até 31/01/2027'),
+            dict(rotulo='Manaus · painel premium', meioRotulo='Mídia exterior', valor=36660.00, plano='sala de desembarque, 6 meses', entregue='em execução até 31/01/2027'),
+            dict(rotulo='Cuiabá · vídeo wall', meioRotulo='Mídia exterior', valor=42300.00, plano='sala de desembarque, 6 meses', entregue='em execução até 31/01/2027'),
+            dict(rotulo='São Luís · backlight', meioRotulo='Mídia exterior', valor=28200.00, plano='saguão de desembarque, 6 meses', entregue='em execução até 31/01/2027'),
+            dict(rotulo='Macapá · porta adesivada', meioRotulo='Mídia exterior', valor=39480.00, plano='saguão de desembarque, 6 meses', entregue='em execução até 31/01/2027'),
+            dict(rotulo='Porto Velho · porta adesivada', meioRotulo='Mídia exterior', valor=24252.00, plano='saguão de desembarque, 6 meses', entregue='em execução até 31/01/2027'),
+            dict(rotulo='Palmas · painel premium', meioRotulo='Mídia exterior', valor=22560.00, plano='saguão de desembarque, 6 meses', entregue='em execução até 31/01/2027'),
         ],
-        execucao='Em execução até 31/12/2026.',
-        visibilidade='Presença nos aeroportos da região no 2º semestre de 2026.',
-        insight='Continuidade da presença nos aeroportos, o formato que em 2025 teve o menor custo por passageiro entre os aeroportos comprados pelo banco.',
-        semComparacao='Quantidades no fechamento do período.',
+        rotuloCusto='Aeroportos',
+        passageiros=1735699 * 6,
+        execucao='Em execução até 31/01/2027 (seis meses de veiculação, desde 19/08/2026).',
+        visibilidade='9 peças nos desembarques de 7 aeroportos da Amazônia Legal, com fluxo de 1,07 milhão de passageiros por mês nesses aeroportos, de agosto de 2026 a janeiro de 2027.',
+        insight='Sete aeroportos da região por seis meses, com custo por passageiro abaixo do projeto de 2025 (R$ 28,50 contra R$ 52,84 por mil) e 70% abaixo do preço das mesmas peças compradas avulsas.',
         campos=dict(
             grupo='Kallas',
-            campanhas='Mídia em aeroportos no 2º semestre.',
-            periodo='2º semestre de 2026',
-            bonif='Nenhuma registrada.',
-            fontes='Consolidado de investimentos da Escala (18/12/2026). Não está no deck.',
+            campanhas='Planejamento de aeroportos do 2º semestre de 2026: peças estáticas e digitais nos desembarques.',
+            periodo='19/08/2026 a 31/01/2027 (R$ 49.473,68 por mês)',
+            bonif='Nenhuma no plano.',
+            fontes='Plano de mídia do projeto, versão 2 (19/08/2026): peças, praças, fluxo de passageiros e valores. '
+                   'O plano compara o pacote com as mesmas peças avulsas: R$ 994.322,95 em seis meses, contra R$ 296.842,05 do projeto. '
+                   'Passageiros para o custo: fluxo mensal somando as peças (1,74 milhão por mês), como no projeto de 2025. Não está no deck.',
         ),
     ),
 ]
@@ -301,13 +316,19 @@ def relacao_curta(r):
 
 
 def leitura_extra(p, regua):
-    """Custo por mil impactos de um projeto fora do deck, contra a mediana da mídia exterior de rua."""
-    if not p.get('impactos'):
+    """Custo de um projeto fora do deck contra a mediana do grupo, como no deck:
+    aeroporto por mil passageiros, só contra aeroportos; mídia exterior de rua
+    por mil impactos."""
+    if p.get('passageiros'):
+        custo = p['valor'] / p['passageiros'] * 1000
+        mediana, unidade, referencia, origem = regua['aeroporto'], 'mil passageiros', 'mediana dos aeroportos', 'plano de mídia'
+    elif p.get('impactos'):
+        custo = p['valor'] / p['impactos'] * 1000
+        mediana, unidade, referencia, origem = regua['oohImpactos'], 'mil impactos', 'mediana da mídia exterior', 'relatório do veículo'
+    else:
         return [], None
-    custo = p['valor'] / p['impactos'] * 1000
-    mediana = regua['oohImpactos']
-    l = dict(rotulo=p['itens'][0]['rotulo'], valor=p['valor'], custo=custo, mediana=mediana, razao=custo / mediana,
-             unidade='mil impactos', referencia='mediana da mídia exterior', origem='relatório do veículo')
+    l = dict(rotulo=p.get('rotuloCusto') or p['itens'][0]['rotulo'], valor=p['valor'], custo=custo, mediana=mediana,
+             razao=custo / mediana, unidade=unidade, referencia=referencia, origem=origem)
     return [l], dict(razao=l['razao'], cobertura=1)
 
 

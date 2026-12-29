@@ -28,7 +28,7 @@ export const levantamento2025: Levantamento = {
   /** arquivo mais recente usado (relatório de entregas da Escala) */
   dadosAte: '2026-12-28',
   levantadoEm: '2026-12-29T12:00:00-03:00',
-  periodo: 'Abril de 2025 a agosto de 2026',
+  periodo: 'Abril de 2025 a julho de 2026',
   notaNumeros:
     'Patrocínios e projetos com veículos do Pará e do Amazonas, mais aeroportos em outros sete estados da Amazônia Legal. Fora da região, só a JCDecaux em Brasília (R$ 1,1 milhão).',
   notaMeios: 'Mídia exterior inclui mobiliário urbano e aeroportos.',
@@ -136,7 +136,7 @@ export const levantamento2025: Levantamento = {
       grupo: 'Grupo Roma',
       campanha: 'Projeto anual de rádio e portal',
       praca: 'Belém',
-      periodo: 'jun/25 a ago/26',
+      periodo: 'jun/25 a mar/26',
       valor: 175151.04,
       itens: [
         { rotulo: 'Roma FM', meio: 'radio', valor: 122921.35, plano: '2.849 spots de 30"' },
@@ -147,7 +147,7 @@ export const levantamento2025: Levantamento = {
       insight:
         'Rádio com custo por spot bem abaixo das emissoras da região. No portal, o custo por mil impressões medido ficou acima dos portais regionais: numa renovação, vale comprar por impressão.',
       recomendacao: 'recomendado',
-      saldo: { valor: 59566.32, texto: 'seguiu rodando até agosto de 2026' },
+      saldo: { valor: 59566.32, texto: 'usado até março de 2026' },
       medidas: [
         { rotulo: 'Roma FM', meio: 'radio', valor: 122921.35, unidade: 'insercoes', quantidade: 2849, origem: 'plano de mídia' },
         // medição de 14 a 31 de outubro: 18 diárias (R$ 2.667,62), 93% das impressões previstas

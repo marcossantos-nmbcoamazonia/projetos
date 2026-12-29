@@ -120,7 +120,8 @@ ano e o detalhe por veículo. Itens, valores, situação, visibilidade, custo e
 leitura vêm dos mesmos dados do deck. Grupo por extenso, campanhas, datas,
 bonificações e fontes estão em `scripts/relatorio_projetos.py`, que também
 tem três projetos de 2026 fora do deck (JCDecaux · Círio 2026, Proposta Legacy
-e Aeroportos Kallas · 2º semestre, este em execução). Para gerar de novo:
+e Aeroportos Kallas · 2º semestre, este em execução até 31/01/2027, com
+as peças, praças e passageiros do plano de 19/08/2026). Para gerar de novo:
 
 ```
 python -X utf8 scripts/relatorio_projetos.py
