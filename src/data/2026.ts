@@ -12,9 +12,13 @@
  *     Protection Fórum não entra; entram a Proposta O Liberal, a Fundação
  *     Nazaré 2026 e o Carnaval Amazônico;
  *   - (29/12) tudo o que não está em execução foi faturado e está entregue.
- *     Na internet, a entrega mostra os números da medição ou do relatório. O
- *     único projeto em execução é o Roma (até 31/12). Todos saem recomendados;
- *     os pontos de ajuste ficam no insight, sem apontar o dedo.
+ *     Na internet, a entrega mostra os números da medição ou do relatório.
+ *     Em execução: o Roma (até 31/12) e o Projeto JCDecaux. Todos saem
+ *     recomendados; os pontos de ajuste ficam no insight, sem apontar o dedo;
+ *   - (29/12) entra o Projeto JCDecaux: comprado para o Círio, veiculou, e o
+ *     bônus de novembro foi passado para o Fim de Ano (22 a 28/12 e 5 a
+ *     11/01), por isso segue em execução. A campanha Fim de Ano · Manifesto
+ *     ganha seção própria depois dos projetos, fora dos totais (`campanhas`).
  *
  * Custo × mediana (custo.ts): as quantidades estão em `medidas`. No Ultra OOH
  * os dois planos não batem, e fica a linha da Capital de Giro (11% do valor).
@@ -29,14 +33,15 @@ export const levantamento2026: Levantamento = {
   /** arquivo mais recente usado (relatório de entregas 2025-2026 da Escala) */
   dadosAte: '2026-12-28',
   levantadoEm: '2026-12-29T12:00:00-03:00',
-  periodo: 'Fevereiro a dezembro',
+  periodo: 'Fevereiro de 2026 a janeiro de 2027',
   notaNumeros:
-    'Patrocínios e propostas fechados com veículos de sete estados da Amazônia Legal (Pará, Amazonas, Mato Grosso, Acre, Amapá, Rondônia e Roraima), de fevereiro a dezembro. Fora da região, só as telas da Eletromídia em São Paulo (R$ 16 mil).',
+    'Patrocínios e propostas fechados com veículos de sete estados da Amazônia Legal (Pará, Amazonas, Mato Grosso, Acre, Amapá, Rondônia e Roraima), de fevereiro de 2026 a janeiro de 2027. Fora da região, só as telas da Eletromídia em São Paulo (R$ 16 mil). A campanha Fim de Ano · Manifesto tem seção própria e fica fora destes números.',
   notaMeios: 'Mídia exterior inclui painéis de LED, mobiliário urbano e aeroportos.',
   /**
    * Mídia exterior, os dois Diário do Pará lado a lado (para não confundir um
    * com o outro), os portais de Belém (O Liberal e Roma), Parintins, os dois do
-   * Círio e, sozinho no cartão largo, o Carnaval.
+   * Círio e, por fim, o Carnaval e o Projeto JCDecaux, que leva à seção da
+   * campanha Fim de Ano.
    */
   ordem: [
     ['ultra', 'jcdecaux'],
@@ -45,7 +50,7 @@ export const levantamento2026: Levantamento = {
     ['proposta-liberal', 'roma'],
     ['norte-bumbas', 'rede-amazonica'],
     ['regionais-cirio', 'nazare-26'],
-    ['carnaval-26'],
+    ['carnaval-26', 'jcdecaux-cirio'],
   ],
   projetos: [
     // ------------------------------------------------ mídia exterior (Cálix)
@@ -376,6 +381,134 @@ export const levantamento2026: Levantamento = {
       ],
       nota:
         'TV Amazonas, TV Acre, TV Amapá, TV Rondônia e TV Roraima, afiliadas da Globo na Rede Amazônica, somam R$ 101 mil; a CBN Manaus, R$ 10 mil; o Globo.com, R$ 35 mil.',
+    },
+    // ------------------------------------- incluído em 29/12/2026 (JCDecaux)
+    {
+      id: 'jcdecaux-cirio',
+      nome: 'JCDecaux · Círio',
+      nomeControle: 'Projeto JCDecaux',
+      agencia: 'Cálix',
+      grupo: 'JCDecaux',
+      campanha: 'Círio 2026 e Fim de Ano',
+      praca: 'Belém',
+      periodo: 'set a jan/27',
+      valor: 92461.22,
+      itens: [
+        // plano do Círio aprovado em 16/09/2026: um roteiro de MUPI digital (30 telas) e
+        // um de MUPI estático (25 faces), duas semanas cada, pagos em setembro e outubro,
+        // e as mesmas quatro semanas de bônus em novembro (R$ 227.157,50 em tabela). O
+        // bônus foi passado para o Fim de Ano: o plano da Cálix de 22/12 traz os pedidos
+        // de 22 a 28/12 e de 5 a 11/01, como projeto já aprovado
+        { rotulo: 'MUPI digital', meio: 'ooh', valor: 63450, plano: '30 telas, 2 semanas' },
+        { rotulo: 'MUPI estático', meio: 'ooh', valor: 29011.22, plano: '25 faces, 2 semanas' },
+        { rotulo: 'Bônus de novembro', meio: 'ooh', valor: 0, plano: 'as mesmas telas e faces, 2 semanas', entregue: '22/12 a 11/01', situacao: 'em-execucao' },
+      ],
+      visibilidade: '30 telas digitais e 25 faces estáticas de MUPI em Belém, duas semanas no Círio, com 1,3 milhão de impactos estimados.',
+      insight:
+        'Comprado por semana, no período do Círio, o mobiliário urbano saiu acima da mediana de custo da mídia de rua. O bônus de novembro, de R$ 227 mil em tabela, dobra os impactos nas festas de fim de ano.',
+      recomendacao: 'recomendado',
+      execucao: 'Em execução até 11/01/2027: o Círio já veiculou, e o bônus de novembro passou para o Fim de Ano (22 a 28/12 e 5 a 11/01).',
+      medidas: [
+        // impactos do plano: 328.577 por semana em cada roteiro, nas quatro semanas pagas
+        { rotulo: 'MUPIs', meio: 'ooh', valor: 92461.22, unidade: 'impactos', quantidade: 1314308, origem: 'plano de mídia' },
+      ],
+    },
+  ],
+
+  // ------------------------------------------------- campanha (seção própria)
+  campanhas: [
+    {
+      // Planos de rateio: Cálix de 22/12/2026 (com os pedidos de inserção) e Escala de
+      // 26/11/2026 (versão 4). "Orçamento de campanha": Cálix R$ 1.363.521,37 e Escala
+      // R$ 1.333.963,69 (R$ 2.697.485,06), os valores por veículo abaixo; o controle de
+      // investimentos dá R$ 1.363.538,85 e R$ 1.333.965,93. Ficam fora os "projetos já
+      // aprovados" que os planos trazem junto (ver `junto`).
+      // Quantidades: TV, coluna INS das grades (a Band, linha a linha: o total do plano
+      // está com erro); mídia exterior, impactos das linhas pagas; internet, impressões,
+      // viagens e cliques contratados.
+      id: 'fim-de-ano',
+      nome: 'Fim de Ano · Manifesto',
+      nomeControle: 'Campanha Fim de Ano - Manifesto',
+      rubrica: 'Institucional',
+      praca: 'Amazônia Legal, Brasília e São Paulo',
+      periodo: 'dez/26 a jan/27',
+      agencias: [
+        { agencia: 'Cálix', valor: 1363538.85, plano: '22/12/2026' },
+        { agencia: 'Escala', valor: 1333965.93, plano: '26/11/2026' },
+      ],
+      veiculos: 44,
+      meios: [
+        {
+          meio: 'internet',
+          resumo: 'streaming, aplicativos de transporte, redes sociais e 20 portais regionais',
+          veiculos: [
+            { rotulo: 'Netflix', valor: 187999.95, detalhe: '2,2 mi de impressões' },
+            { rotulo: 'Prime Video', valor: 177221.14, detalhe: '1,65 mi de impressões' },
+            { rotulo: '99', valor: 151162.94, detalhe: '6,9 mi de impressões' },
+            { rotulo: 'Zap Media', valor: 131600, detalhe: 'programática · 43,8 mil cliques' },
+            { rotulo: 'Kwai', valor: 129996.36, detalhe: '9,4 mi de impressões' },
+            { rotulo: 'Uber', valor: 129248.73, detalhe: '131 mil viagens' },
+            { rotulo: 'TikTok', valor: 117500, detalhe: '20,8 mi de impressões' },
+            { rotulo: 'Valor Econômico', valor: 101011.55, detalhe: '807 mil impressões' },
+            { rotulo: 'Pinterest', valor: 93060, detalhe: '9 mi de impressões' },
+            // 19 portais da Escala e a linha do DOL nos portais regionais (R$ 7.858,40)
+            { rotulo: 'Portais regionais', valor: 75653.73, detalhe: '20 portais nos 9 estados' },
+            { rotulo: 'Grupo Diário do Pará · DOL', valor: 47996.4, detalhe: 'portal; jornal, rádio e TV de bônus' },
+            { rotulo: 'Metrópoles', valor: 36848, detalhe: 'portal, evento e redes' },
+            { rotulo: 'Grupo Liberal · OLiberal', valor: 15641.6, detalhe: 'portal' },
+          ],
+        },
+        {
+          meio: 'ooh',
+          resumo: 'aeroportos de Brasília e São Paulo, painéis em Brasília e shoppings em 6 cidades',
+          veiculos: [
+            { rotulo: 'JCDecaux', valor: 242943.45, detalhe: 'aeroportos de Brasília e Guarulhos · 13,5 mi de impactos' },
+            { rotulo: 'Helloo', valor: 154299.23, detalhe: 'shoppings de Belém, Manaus, São Luís e Cuiabá' },
+            { rotulo: 'NEOOH', valor: 148836.75, detalhe: 'aeroportos de Brasília e Congonhas · 9,6 mi de impactos' },
+            { rotulo: 'Metrópoles', valor: 81657.8, detalhe: 'painéis digitais em Brasília · 1,9 mi de impactos' },
+            { rotulo: 'LedMe', valor: 66527.75, detalhe: 'painel digital em Brasília · 2,7 mi de impactos' },
+            { rotulo: 'Eletromídia', valor: 49766.46, detalhe: 'shoppings de Belém e Porto Velho' },
+            { rotulo: 'PO Mídia', valor: 24185.22, detalhe: 'shopping em Brasília' },
+          ],
+        },
+        {
+          meio: 'tv',
+          resumo: 'Globo, Record, SBT, Band e RedeTV!, de 20/12 a 03/01',
+          veiculos: [
+            { rotulo: 'Globo e afiliadas', valor: 205468.92, detalhe: '161 inserções · 9 estados' },
+            { rotulo: 'Record', valor: 124637.65, detalhe: '234 inserções · 9 estados' },
+            { rotulo: 'SBT', valor: 100139.33, detalhe: '236 inserções · 9 estados' },
+            { rotulo: 'Band', valor: 53421.71, detalhe: '185 inserções · 8 estados' },
+            { rotulo: 'RedeTV!', valor: 19248.49, detalhe: '208 inserções · 8 estados' },
+          ],
+        },
+        {
+          meio: 'jornal',
+          resumo: 'O Liberal, em Belém',
+          veiculos: [{ rotulo: 'Grupo Liberal · O Liberal', valor: 27095.41, detalhe: 'anúncios em dezembro' }],
+        },
+        {
+          meio: 'radio',
+          resumo: 'Rádio do Grupo Liberal, em Belém',
+          veiculos: [{ rotulo: 'Grupo Liberal · rádio', valor: 4316.48, detalhe: 'dezembro' }],
+        },
+      ],
+      bonus:
+        'Mídia interna em prédios de São Paulo (3,8 milhões de impactos), semanas extras nos aeroportos, painéis e shoppings e, no Grupo Diário do Pará, jornal, rádio e TV.',
+      visibilidade:
+        '1.024 inserções de TV aberta nos nove estados da região, 27,7 milhões de impactos em mídia exterior e 52 milhões de impressões na internet, além de 131 mil viagens com anúncio na Uber e 44 mil cliques.',
+      insight:
+        'Campanha de marca para as festas: o digital lidera, e a TV aberta se concentra entre o Natal e o Ano-Novo, quando a família está reunida. Nos aeroportos de Brasília e São Paulo, a marca aparece para quem viaja no fim do ano.',
+      execucao:
+        'Em execução: TV e internet até 03/01; mídia exterior até o fim de janeiro. A entrega e o custo de cada veículo entram no fechamento da campanha.',
+      junto: {
+        // Cálix: Times Brasil R$ 94.000, JCDecaux Belém R$ 92.461,22, Meta R$ 59.400 e
+        // LinkedIn R$ 42.300 (R$ 288.161,22). Escala: Kallas R$ 148.421,03, Google
+        // R$ 141.570, Mídia Minds R$ 113.971,99, Metrópoles R$ 83.155,41 e Valor
+        // R$ 81.717,19 (R$ 568.835,61)
+        valor: 856996.83,
+        texto: 'Nos mesmos planos rodam projetos já aprovados, que não entram nesta conta: o bônus da JCDecaux em Belém, os aeroportos da Kallas, Google, Mídia Minds, Metrópoles, Valor Econômico, Meta, LinkedIn e Times Brasil.',
+      },
     },
   ],
 }

@@ -108,6 +108,52 @@ export const MEIOS: Record<MeioId, string> = {
 
 export type Ano = 2025 | 2026
 
+/**
+ * Campanha com seção própria no deck, fora dos totais dos projetos (decisão do
+ * usuário em 29/12/2026, para o Fim de Ano · Manifesto). Os valores são o
+ * desembolso dos planos de rateio de cada agência; as quantidades, as
+ * contratadas nos planos.
+ */
+export interface VeiculoCampanha {
+  rotulo: string
+  valor: number
+  /** o que foi contratado: praças, formatos, quantidades */
+  detalhe: string
+}
+
+export interface MeioCampanha {
+  meio: MeioId
+  /** o que foi contratado no meio, numa linha */
+  resumo: string
+  veiculos: VeiculoCampanha[]
+}
+
+export interface Campanha {
+  id: string
+  nome: string
+  /** como aparece no controle de investimentos */
+  nomeControle: string
+  rubrica: string
+  praca: string
+  periodo: string
+  /** desembolso de cada agência no controle de investimentos, com a data do plano */
+  agencias: { agencia: Projeto['agencia']; valor: number; plano: string }[]
+  /** veículos com valor pago (os portais regionais contam um a um) */
+  veiculos: number
+  meios: MeioCampanha[]
+  /** o que veio sem custo */
+  bonus: string
+  visibilidade: string
+  insight: string
+  /** observação: a campanha ainda está no ar */
+  execucao: string
+  /** projetos já aprovados que rodam nos mesmos planos e não entram na conta */
+  junto: { valor: number; texto: string }
+}
+
+export const valorMeioCampanha = (m: MeioCampanha) => m.veiculos.reduce((a, v) => a + v.valor, 0)
+export const valorCampanha = (c: Campanha) => c.agencias.reduce((a, x) => a + x.valor, 0)
+
 export interface Levantamento {
   ano: Ano
   /** data do arquivo mais recente usado */
@@ -122,6 +168,8 @@ export interface Levantamento {
   /** pares de projetos, na ordem do deck */
   ordem: string[][]
   projetos: Projeto[]
+  /** campanhas com seção própria, depois dos projetos (não entram nos totais) */
+  campanhas?: Campanha[]
 }
 
 // ------------------------------------------------------------- contas

@@ -7,13 +7,13 @@
 import type { ReactNode } from 'react'
 import { useAno } from '../data/anos'
 import { indiceCusto } from '../data/custo'
-import { situacaoProjeto } from '../data/projetos'
+import { situacaoProjeto, valorCampanha } from '../data/projetos'
 import { Editavel } from '../textos/Textos'
 import { Assinatura, Eyebrow, Folhagem, LARGURA_UTIL, MARGEM, Nota, Palco } from './editorial'
 import { SECAO } from './Abertura'
 import { brl, corRotuloSelo, ENTREGA, juntar, LegendaCusto, LINHA, RECOMENDACAO } from './ui'
 
-function Divisor({ id, titulo, subtitulo, foto, posicao, children }: { id: string; titulo: string; subtitulo: string; foto: string; posicao: string; children?: ReactNode }) {
+export function Divisor({ id, titulo, subtitulo, foto, posicao, children }: { id: string; titulo: string; subtitulo: string; foto: string; posicao: string; children?: ReactNode }) {
   const { L } = useAno()
   return (
     <Palco foto={foto} alt="" posicao={posicao} veu="esquerda" escurecer={0.2}>
@@ -87,7 +87,7 @@ function quantidade(v: number): string {
   return nf(0).format(v)
 }
 
-/** Apanhado do que a apresentação trouxe, em quatro pontos. */
+/** Apanhado do que a apresentação trouxe, em quatro pontos, mais um por campanha com seção própria. */
 export function Resumo() {
   const { L, R } = useAno()
   const ps = L.projetos
@@ -102,7 +102,7 @@ export function Resumo() {
 
   const entregas =
     (emExecucao.length
-      ? `Todas as entregas contratadas foram realizadas; ${juntar(emExecucao.map((p) => p.nome))} segue no ar até o fim do período.`
+      ? `Todas as entregas contratadas foram realizadas; ${juntar(emExecucao.map((p) => p.nome))} ${emExecucao.length === 1 ? 'segue' : 'seguem'} no ar até o fim do período.`
       : 'Todas as entregas contratadas foram realizadas.') +
     (R.saldo > 0 ? ` O saldo de ${brl(R.saldo)} de ${ps.filter((p) => p.saldo).length} projetos foi aproveitado nas campanhas seguintes.` : '')
   const partesVolume = [
@@ -115,13 +115,21 @@ export function Resumo() {
     `${naMediana} de ${indices.length} veículos ficaram na mediana do grupo ou abaixo.` +
     (acima.length ? ` Os que ficaram acima, como ${juntar(acima)}, têm o motivo no cartão e são os pontos a negociar na próxima compra.` : '')
   const recomendacao = `Recomendamos a recontratação dos ${recomendados} veículos: todos cumpriram o que foi contratado. Os ajustes sugeridos estão em cada cartão.`
+  const campanhas = (L.campanhas ?? []).map((c) => ({
+    id: `campanha-${c.id}`,
+    titulo: 'Campanha',
+    texto: `${c.nome}: ${brl(valorCampanha(c))} em ${c.veiculos} veículos, no ar até janeiro e fora dos totais dos projetos.`,
+  }))
 
   const pontos = [
     { id: 'entregas', titulo: 'Entregas', texto: entregas },
     { id: 'visibilidade', titulo: 'Visibilidade', texto: visibilidade },
     { id: 'custo', titulo: 'Custo', texto: custo },
     { id: 'recomendacao', titulo: 'Recomendação', texto: recomendacao },
+    ...campanhas,
   ]
+  // com a linha da campanha, os pontos ficam mais juntos para caber acima da nota
+  const apertado = pontos.length > 4
   return (
     <Palco veu="nenhum" textura="/assets/mosaico-3.jpg">
       <div style={{ position: 'absolute', left: MARGEM, top: 70, width: LARGURA_UTIL }}>
@@ -134,12 +142,12 @@ export function Resumo() {
           style={{ margin: '16px 0 0', fontSize: 44, lineHeight: 1.1, fontWeight: 300, letterSpacing: '-0.025em', color: 'var(--areia)' }}
         />
       </div>
-      <div style={{ position: 'absolute', left: MARGEM, top: 200, width: LARGURA_UTIL }}>
+      <div style={{ position: 'absolute', left: MARGEM, top: apertado ? 192 : 200, width: LARGURA_UTIL }}>
         {pontos.map((x, n) => (
-          <div key={x.id} style={{ display: 'grid', gridTemplateColumns: '64px 200px 1fr', columnGap: 20, alignItems: 'baseline', padding: '16px 0', borderTop: LINHA }}>
+          <div key={x.id} style={{ display: 'grid', gridTemplateColumns: '64px 200px 1fr', columnGap: 20, alignItems: 'baseline', padding: apertado ? '11px 0' : '16px 0', borderTop: LINHA }}>
             <span style={{ fontSize: 30, fontWeight: 300, color: 'var(--lima)', fontVariantNumeric: 'tabular-nums' }}>{String(n + 1).padStart(2, '0')}</span>
             <span style={{ fontSize: 21, fontWeight: 500, color: 'var(--areia)' }}>{x.titulo}</span>
-            <Editavel as="p" id={`resumo.${x.id}`} campo={`Resumo · ${x.titulo}`} padrao={x.texto} style={{ margin: 0, fontSize: 17, lineHeight: 1.5, fontWeight: 300, color: 'rgb(245 240 226 / 84%)' }} />
+            <Editavel as="p" id={`resumo.${x.id}`} campo={`Resumo · ${x.titulo}`} padrao={x.texto} style={{ margin: 0, fontSize: apertado ? 16 : 17, lineHeight: apertado ? 1.42 : 1.5, fontWeight: 300, color: 'rgb(245 240 226 / 84%)' }} />
           </div>
         ))}
       </div>

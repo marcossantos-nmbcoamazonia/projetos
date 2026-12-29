@@ -6,7 +6,8 @@ contra a mediana do grupo e a recomendação de recontratação. Usa a mesma bas
 e o mesmo visual do deck "Mídias contratadas 2026".
 
 Na capa você escolhe o ano (2025 ou 2026) e o deck inteiro passa a mostrar
-aquele ano: 11 projetos em 2025, 13 em 2026. O PDF (tecla P) sai só com o
+aquele ano: 11 projetos em 2025, 14 em 2026 (e, em 2026, a seção da
+campanha Fim de Ano · Manifesto). O PDF (tecla P) sai só com o
 ano escolhido, com o nome "Projetos regionais 2025" ou "… 2026", e sem os
 botões. O ano também vai no link (`?ano=2025`).
 
@@ -55,7 +56,8 @@ Regras de 29/12/2026 (pedido do usuário), que substituem a comprovação:
   relatórios de entrega, e entram nas contas de custo.
 - **Em execução**: projeto ainda no período de veiculação ganha a pílula
   "Em execução" e uma observação no cartão (em 2026, o Roma · Andando pelo
-  Pará, até 31/12).
+  Pará, até 31/12, e o JCDecaux · Círio, até 11/01/2027: o Círio veiculou e
+  o bônus de novembro passou para o Fim de Ano).
 - **Saldo**: aparece no cartão do projeto de 2025 que tem saldo (Kallas
   R$ 680.707,60, Grupo Liberal R$ 440.607,06 e Grupo Roma R$ 59.566,32), com o
   que foi feito dele em 2026.
@@ -63,6 +65,24 @@ Regras de 29/12/2026 (pedido do usuário), que substituem a comprovação:
   Cada cartão faz uma leitura do veículo para o banco e cita só pequenos
   pontos de ajuste.
 - **Bonificação**: entra com valor 0. Aparece no cartão, mas não pesa nas contas.
+
+## Campanha Fim de Ano · Manifesto (2026)
+
+Decisão de 29/12/2026: a campanha entra como seção à parte, depois dos
+projetos (divisor, visão geral e veículos), e fica fora dos totais deles. Os
+dados estão em `campanhas` no [src/data/2026.ts](src/data/2026.ts):
+
+- **Valores**: desembolso (94%) dos planos de rateio da Cálix (22/12/2026) e
+  da Escala (26/11/2026), os mesmos do controle de investimentos
+  (R$ 2.697.504,78, 44 veículos).
+- **Projetos já aprovados** que os planos trazem junto (R$ 857 mil: JCDecaux
+  em Belém, Kallas, Google, Mídia Minds, Metrópoles, Valor, Meta, LinkedIn e
+  Times Brasil) ficam fora da conta e são citados no slide.
+- **Quantidades**: as contratadas nos planos, sem os bônus. TV pela coluna de
+  inserções das grades; a Band foi contada linha a linha (185), porque o total
+  do plano está com erro.
+- **Sem custo × mediana nem selo**: a campanha está no ar; entrega e custo
+  entram no fechamento.
 
 ## Recomendação
 
@@ -119,9 +139,10 @@ custo ÷ mediana do grupo, recomendação e leitura. Tem abas de resumo, uma por
 ano e o detalhe por veículo. Itens, valores, situação, visibilidade, custo e
 leitura vêm dos mesmos dados do deck. Grupo por extenso, campanhas, datas,
 bonificações e fontes estão em `scripts/relatorio_projetos.py`, que também
-tem três projetos de 2026 fora do deck (JCDecaux · Círio 2026, Proposta Legacy
-e Aeroportos Kallas · 2º semestre, este em execução até 31/01/2027, com
-as peças, praças e passageiros do plano de 19/08/2026). Para gerar de novo:
+tem dois projetos de 2026 fora do deck (Proposta Legacy e Aeroportos Kallas ·
+2º semestre, este em execução até 31/01/2027, com as peças, praças e
+passageiros do plano de 19/08/2026). A campanha Fim de Ano não entra na
+planilha: não é projeto. Para gerar de novo:
 
 ```
 python -X utf8 scripts/relatorio_projetos.py
@@ -142,6 +163,7 @@ calcula os totais.
 | `src/slides/Abertura.tsx` | Capa com a escolha do ano, números do ano, entregas e recomendação, investimento por meio. |
 | `src/slides/Custo.tsx` | Custo × mediana, um projeto por linha. |
 | `src/slides/Projetos.tsx` | Cartões, dois por slide. Um projeto sozinho no slide ganha um cartão largo. |
+| `src/slides/Campanha.tsx` | Seção da campanha (2026): divisor, visão geral por meio e veículos. |
 | `src/slides/Fechamento.tsx` | Divisor com a legenda, resumo final e agradecimento. |
 | `src/slides/editorial.tsx`, `src/deck/` | Gramática visual e motor do deck, iguais aos do deck de mídias contratadas. |
 

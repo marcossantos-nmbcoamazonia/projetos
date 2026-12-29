@@ -14,10 +14,12 @@ internet, os números vêm da medição dos portais e dos relatórios de entrega
 projeto ainda no período de veiculação fica Em execução. Todos os veículos
 saíram recomendados para recontratação.
 
-Três projetos de 2026 entram só no relatório, não no deck (decisão do usuário
-em 28/12/2026): JCDecaux · Círio 2026, Proposta Legacy e Aeroportos Kallas ·
-2º semestre. O Kallas 2S usa o plano de mídia de 19/08/2026 (7 aeroportos,
-19/08/2026 a 31/01/2027) e é comparado só com aeroportos.
+Dois projetos de 2026 entram só no relatório, não no deck (decisão do usuário
+em 28/12/2026): Proposta Legacy e Aeroportos Kallas · 2º semestre. O Kallas 2S
+usa o plano de mídia de 19/08/2026 (7 aeroportos, 19/08/2026 a 31/01/2027) e é
+comparado só com aeroportos. O JCDecaux · Círio entrou no deck em 29/12/2026,
+em execução: o bônus de novembro passou para o Fim de Ano. A campanha Fim de
+Ano · Manifesto tem seção própria no deck e não entra aqui (não é projeto).
 
     python -X utf8 scripts/relatorio_projetos.py ["saída.xlsx"]
 """
@@ -128,6 +130,14 @@ CAMPOS = {
         bonif='Nenhuma no plano.',
         fontes='Plano de mídia (05/08/2026) e relatório de entregas da Escala.',
     ),
+    'jcdecaux-cirio': dict(
+        grupo='JCDecaux',
+        campanhas='Projeto especial Círio 2026. O bônus de novembro passou para o Fim de Ano.',
+        periodo='Setembro e outubro de 2026 (Círio, 2 semanas); bônus de 22 a 28/12/2026 e de 05 a 11/01/2027',
+        bonif='Os mesmos 4 roteiros do período pago, sem custo: 2 semanas de MUPI digital (30 telas) e 2 de MUPI estático (25 faces). Previsto para novembro, passou para o Fim de Ano.',
+        tabela=227157.50,
+        fontes='Plano aprovado do Círio (16/09/2026): telas, faces, impactos e valores. Plano do Fim de Ano da Cálix (22/12/2026): datas do bônus.',
+    ),
     'carnaval-26': dict(
         grupo='Rede Amazônica (TVs Amazonas, Acre, Amapá, Rondônia e Roraima e Rádio CBN Manaus) e Globo (Globo.com)',
         campanhas='Maquininha.',
@@ -223,25 +233,6 @@ SITUACAO = {'entregue': 'Entregue', 'em-execucao': 'Em execução'}
 # Projetos de 2026 que entram só no relatório (não estão no deck).
 # impactos: quantidade para o custo × mediana, quando o plano dá.
 EXTRAS_2026 = [
-    dict(
-        id='jcdecaux-cirio-26', nome='JCDecaux · Círio 2026', agencia='Cálix', praca='Belém', valor=92461.22, situacao='entregue',
-        itens=[
-            dict(rotulo='MUPI digital · 2 roteiros', meioRotulo='Mídia exterior', valor=63450.00, plano='30 telas por roteiro, setembro e outubro'),
-            dict(rotulo='MUPI estático · 2 roteiros', meioRotulo='Mídia exterior', valor=29011.22, plano='25 faces por roteiro, setembro e outubro'),
-            dict(rotulo='Novembro · 4 roteiros', meioRotulo='Mídia exterior', valor=0, plano='os mesmos roteiros (bônus)'),
-        ],
-        visibilidade='2 roteiros de MUPI digital (30 telas cada) e 2 de MUPI estático (25 faces cada) em Belém, de 21/09 a 30/11, com novembro de bônus.',
-        insight='Mobiliário urbano em Belém durante o Círio, com um mês inteiro de bônus (novembro), que vale R$ 227 mil em tabela, mais que o dobro do valor pago.',
-        semComparacao='O plano não traz impactos estimados; fica fora da comparação.',
-        campos=dict(
-            grupo='JCDecaux',
-            campanhas='Projeto especial Círio 2026.',
-            periodo='21/09 a 30/11/2026 (novembro bonificado)',
-            bonif='Em novembro, os mesmos 4 roteiros do período pago: 2 de MUPI digital (30 telas cada) e 2 de MUPI estático (25 faces cada).',
-            tabela=227157.50,
-            fontes='Plano aprovado (16/09/2026). Não está no deck.',
-        ),
-    ),
     dict(
         id='legacy-26', nome='Proposta Legacy', agencia='Escala', praca='Manaus, Porto Velho, Palmas, Rio Branco, Macapá e Boa Vista', valor=267761.19, situacao='entregue',
         itens=[
@@ -555,7 +546,7 @@ def aba_resumo(wb, anos, fins, regua):
          f'Aeroportos só contra aeroportos: {aeroporto} por mil passageiros, mediana das compras da Kallas, da JCDecaux em Brasília e da Gol Mídia. Jornal não entra: não há régua de preço por tiragem.'),
         'Recomendação: todos os veículos cumpriram o que foi contratado e estão recomendados para recontratação; os ajustes sugeridos, quando há, estão na coluna Leitura.',
         'Bonificações: itens do plano com valor zero ou marcados como bonificação. O valor de tabela aparece quando o plano soma; não é dinheiro pago.',
-        '2026 inclui JCDecaux · Círio 2026, Proposta Legacy e Aeroportos Kallas · 2º semestre, que não estão no deck Projetos regionais. Fora do escopo, como no deck: campanhas e projetos nacionais e o Climate Protection Fórum.',
+        '2026 inclui Proposta Legacy e Aeroportos Kallas · 2º semestre, que não estão no deck Projetos regionais. Fora do escopo: campanhas (o Fim de Ano · Manifesto tem seção própria no deck, fora dos totais), projetos nacionais e o Climate Protection Fórum.',
         'Abas: Projetos 2025 e Projetos 2026 (uma linha por projeto) e Detalhe por veículo (uma linha por item do plano).',
     ]
     rr = r + 3

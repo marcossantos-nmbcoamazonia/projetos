@@ -4,6 +4,7 @@ import type { FonteSlide, SlideDef } from './deck/types'
 import { ANO_PADRAO, ContextoAno, DADOS, ehAno } from './data/anos'
 import type { Ano } from './data/projetos'
 import { Capa, Entregas, InvestimentoMeios, Numeros } from './slides/Abertura'
+import { CampanhaVeiculos, CampanhaVisao, DivisorCampanha, slidesDeCampanhas } from './slides/Campanha'
 import { CustoMediana } from './slides/Custo'
 import { ParProjetos, slidesDeProjetos } from './slides/Projetos'
 import { DivisorProjetos, Obrigado, Resumo } from './slides/Fechamento'
@@ -23,7 +24,8 @@ function anoInicial(): Ano {
 /**
  * O ano em números, as entregas (entregue ou em execução, com a
  * recomendação), o custo de cada veículo contra a mediana do grupo, o
- * investimento por meio, um divisor, dois projetos por slide e um resumo. A
+ * investimento por meio, um divisor, dois projetos por slide, a seção das
+ * campanhas (em 2026, o Fim de Ano · Manifesto, fora dos totais) e um resumo. A
  * capa escolhe o ano (2025 ou 2026) e o deck inteiro passa a desenhar aquele
  * levantamento; o PDF sai só com o ano escolhido. Os textos são editáveis com
  * o botão direito, separados por ano.
@@ -64,6 +66,9 @@ export default function App() {
       ),
     })
     const porProjeto = slidesDeProjetos(L).map((s, i) => def(`projetos-${i + 1}`, s.titulo, () => <ParProjetos ids={s.ids} />))
+    const campanhas = slidesDeCampanhas(L.campanhas).map((s) =>
+      def(`campanha-${s.id}-${s.tipo}`, s.titulo, () => (s.tipo === 'visao' ? <CampanhaVisao id={s.id} /> : <CampanhaVeiculos id={s.id} />)),
+    )
     return [
       def('capa', 'Capa', Capa),
       def('numeros', `${L.ano} em números`, Numeros),
@@ -72,6 +77,7 @@ export default function App() {
       def('investimentos', 'Investimento por meio', InvestimentoMeios),
       def('divisor-projetos', 'Por projeto', DivisorProjetos),
       ...porProjeto,
+      ...(campanhas.length ? [def('divisor-campanha', 'Campanha', DivisorCampanha), ...campanhas] : []),
       def('resumo', 'Em resumo', Resumo),
       def('obrigado', 'Obrigado', Obrigado),
     ]
