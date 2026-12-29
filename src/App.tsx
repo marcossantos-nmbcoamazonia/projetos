@@ -25,7 +25,7 @@ function anoInicial(): Ano {
  * O ano em números, as entregas (entregue ou em execução, com a
  * recomendação), o custo de cada veículo contra a mediana do grupo, o
  * investimento por meio, um divisor, dois projetos por slide, a seção das
- * campanhas (em 2026, o Fim de Ano · Manifesto, fora dos totais) e um resumo. A
+ * campanhas (só quando o ano tem `campanhas`; hoje nenhum) e um resumo. A
  * capa escolhe o ano (2025 ou 2026) e o deck inteiro passa a desenhar aquele
  * levantamento; o PDF sai só com o ano escolhido. Os textos são editáveis com
  * o botão direito, separados por ano.

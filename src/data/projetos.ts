@@ -109,8 +109,9 @@ export const MEIOS: Record<MeioId, string> = {
 export type Ano = 2025 | 2026
 
 /**
- * Campanha com seção própria no deck, fora dos totais dos projetos (decisão do
- * usuário em 29/12/2026, para o Fim de Ano · Manifesto). Os valores são o
+ * Campanha com seção própria no deck, fora dos totais dos projetos. Foi usada
+ * para o Fim de Ano · Manifesto, que saiu do deck em 29/12/2026; sem
+ * `campanhas` no levantamento, a seção não aparece. Os valores são o
  * desembolso dos planos de rateio de cada agência; as quantidades, as
  * contratadas nos planos.
  */

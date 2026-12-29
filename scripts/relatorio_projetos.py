@@ -19,7 +19,7 @@ deck o JCDecaux · Círio (em execução: o bônus de novembro passou para o Fim
 Ano), o Kallas do 2º semestre (plano de 19/08/2026, 7 aeroportos, em execução
 até 31/01/2027, comparado só com aeroportos) e a Proposta Legacy. A lista
 EXTRAS_2026 fica para um projeto que entre só no relatório. A campanha Fim de
-Ano · Manifesto tem seção própria no deck e não entra aqui (não é projeto).
+Ano · Manifesto não entra aqui (não é projeto) e saiu do deck em 29/12/2026.
 
     python -X utf8 scripts/relatorio_projetos.py ["saída.xlsx"]
 """
