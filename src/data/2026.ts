@@ -20,8 +20,9 @@
  *     bônus de novembro foi passado para o Fim de Ano (22 a 28/12 e 5 a
  *     11/01), por isso segue em execução. A campanha Fim de Ano · Manifesto
  *     ganha seção própria depois dos projetos, fora dos totais (`campanhas`);
- *   - (29/12) entra o Kallas do 2º semestre (plano de 19/08/2026), que antes
- *     estava só na planilha: o usuário esperava vê-lo no deck.
+ *   - (29/12) entram o Kallas do 2º semestre (plano de 19/08/2026) e a
+ *     Proposta Legacy, que antes estavam só na planilha: o usuário esperava
+ *     vê-los no deck.
  *
  * Custo × mediana (custo.ts): as quantidades estão em `medidas`. No Ultra OOH
  * os dois planos não batem, e fica a linha da Capital de Giro (11% do valor).
@@ -41,20 +42,21 @@ export const levantamento2026: Levantamento = {
     'Patrocínios e propostas com mídia nos nove estados da Amazônia Legal, de fevereiro de 2026 a janeiro de 2027. Fora da região, só as telas da Eletromídia em São Paulo (R$ 16 mil). A campanha Fim de Ano · Manifesto tem seção própria e fica fora destes números.',
   notaMeios: 'Mídia exterior inclui painéis de LED, mobiliário urbano e aeroportos.',
   /**
-   * Mídia exterior (os dois aeroportos lado a lado, comparáveis entre si), os
-   * dois Diário do Pará lado a lado (para não confundir um com o outro), os
-   * portais de Belém (O Liberal e Roma), Parintins, os dois do Círio e, por
-   * fim, o Carnaval, sozinho no cartão largo, antes da seção da campanha.
+   * Mídia exterior (os painéis de LED juntos, e os dois aeroportos lado a
+   * lado, comparáveis entre si), os dois Diário do Pará lado a lado (para não
+   * confundir um com o outro), os portais de Belém (O Liberal e Roma),
+   * Parintins, os dois do Círio e, por fim, o Carnaval e o Projeto JCDecaux,
+   * que leva à seção da campanha Fim de Ano.
    */
   ordem: [
-    ['ultra', 'jcdecaux'],
-    ['eletromidia', 'jcdecaux-cirio'],
+    ['ultra', 'legacy'],
+    ['jcdecaux', 'eletromidia'],
     ['gol', 'kallas-2s'],
     ['projeto-diario', 'proposta-diario'],
     ['proposta-liberal', 'roma'],
     ['norte-bumbas', 'rede-amazonica'],
     ['regionais-cirio', 'nazare-26'],
-    ['carnaval-26'],
+    ['carnaval-26', 'jcdecaux-cirio'],
   ],
   projetos: [
     // ------------------------------------------------ mídia exterior (Cálix)
@@ -150,6 +152,36 @@ export const levantamento2026: Levantamento = {
         // fluxo estimado no período, por aeroporto: Cuiabá 24.924, Carajás 34.800 e Marabá
         // 43.800 (o total do plano, 115.524, inclui os 12.000 de Altamira, que saiu)
         { rotulo: 'Aeroportos', meio: 'ooh', valor: 258315.94, unidade: 'impactos', quantidade: 103524, grupo: 'aeroporto', origem: 'plano de mídia' },
+      ],
+    },
+
+    // ------------------------------------- incluído em 29/12/2026 (Legacy)
+    // Comparativo de mídia exterior 2026 da Escala (plano): 10 painéis de LED,
+    // cada um com 1 mês + 15 dias. Por praça: Manaus R$ 84.444,79 (3 painéis),
+    // Palmas R$ 56.985,76 (2), Porto Velho R$ 51.147,45 (2), Boa Vista
+    // R$ 25.630,94, Rio Branco R$ 24.944,40 e Macapá R$ 24.607,85. Impactos:
+    // relatório do veículo (88.320.000, o mesmo do deck Mídias contratadas).
+    {
+      id: 'legacy',
+      nome: 'Legacy',
+      nomeControle: 'Proposta Legacy',
+      agencia: 'Escala',
+      grupo: 'Legacy',
+      campanha: 'Custeio Agrícola',
+      praca: '6 capitais',
+      periodo: 'mar a jun',
+      valor: 267761.19,
+      itens: [
+        { rotulo: 'Manaus', meio: 'ooh', valor: 84444.79, plano: '3 painéis de LED, 45 dias' },
+        { rotulo: 'Palmas e Porto Velho', meio: 'ooh', valor: 108133.21, plano: '4 painéis de LED, 45 dias' },
+        { rotulo: 'Boa Vista, Rio Branco e Macapá', meio: 'ooh', valor: 75183.19, plano: '3 painéis de LED, 45 dias' },
+      ],
+      visibilidade: '10 painéis de LED em seis capitais da região, 45 dias cada, entre março e junho, com 88,3 milhões de impactos.',
+      insight:
+        'Painéis de LED em seis capitais fora do Pará levaram o Custeio Agrícola a mais estados da região, com muito alcance por um preço baixo.',
+      recomendacao: 'recomendado',
+      medidas: [
+        { rotulo: 'Painéis de LED', meio: 'ooh', valor: 267761.19, unidade: 'impactos', quantidade: 88320000, origem: 'relatório do veículo' },
       ],
     },
 

@@ -14,10 +14,11 @@ internet, os números vêm da medição dos portais e dos relatórios de entrega
 projeto ainda no período de veiculação fica Em execução. Todos os veículos
 saíram recomendados para recontratação.
 
-A Proposta Legacy entra só no relatório, não no deck. Em 29/12/2026 o
-JCDecaux · Círio (em execução: o bônus de novembro passou para o Fim de Ano)
-e o Kallas do 2º semestre (plano de 19/08/2026, 7 aeroportos, em execução até
-31/01/2027, comparado só com aeroportos) passaram para o deck. A campanha Fim de
+Todos os projetos estão no deck. Em 29/12/2026 passaram da planilha para o
+deck o JCDecaux · Círio (em execução: o bônus de novembro passou para o Fim de
+Ano), o Kallas do 2º semestre (plano de 19/08/2026, 7 aeroportos, em execução
+até 31/01/2027, comparado só com aeroportos) e a Proposta Legacy. A lista
+EXTRAS_2026 fica para um projeto que entre só no relatório. A campanha Fim de
 Ano · Manifesto tem seção própria no deck e não entra aqui (não é projeto).
 
     python -X utf8 scripts/relatorio_projetos.py ["saída.xlsx"]
@@ -137,6 +138,14 @@ CAMPOS = {
         tabela=227157.50,
         fontes='Plano aprovado do Círio (16/09/2026): telas, faces, impactos e valores. Plano do Fim de Ano da Cálix (22/12/2026): datas do bônus.',
     ),
+    'legacy': dict(
+        grupo='Legacy Mídia Inteligente',
+        campanhas='Agronegócio · Custeio Agrícola.',
+        periodo='27/03 a 30/06/2026 (45 dias por painel)',
+        bonif='Nenhuma no plano.',
+        fontes='Comparativo de mídia exterior 2026 da Escala (painéis, praças e valores), controle dos projetos do 1º semestre e relatório do veículo (88,3 milhões de impactos). '
+               'Por praça: Manaus R$ 84.444,79 (3 painéis), Palmas R$ 56.985,76 (2), Porto Velho R$ 51.147,45 (2), Boa Vista R$ 25.630,94, Rio Branco R$ 24.944,40 e Macapá R$ 24.607,85.',
+    ),
     'kallas-2s': dict(
         grupo='Kallas',
         campanhas='Aeroportos do 2º semestre de 2026, com peças estáticas e digitais nos desembarques. De novembro a janeiro, as peças levam a campanha Fim de Ano · Manifesto.',
@@ -238,26 +247,9 @@ CAMPOS = {
 RECOMENDADO = 'Recomendamos a recontratação'
 SITUACAO = {'entregue': 'Entregue', 'em-execucao': 'Em execução'}
 
-# Projetos de 2026 que entram só no relatório (não estão no deck).
-# impactos: quantidade para o custo × mediana, quando o plano dá.
-EXTRAS_2026 = [
-    dict(
-        id='legacy-26', nome='Proposta Legacy', agencia='Escala', praca='Manaus, Porto Velho, Palmas, Rio Branco, Macapá e Boa Vista', valor=267761.19, situacao='entregue',
-        itens=[
-            dict(rotulo='10 painéis de LED', meioRotulo='Mídia exterior', valor=267761.19, plano='45 dias por painel, 88,3 milhões de impactos', entregue='88,3 milhões de impactos'),
-        ],
-        impactos=88300000,
-        visibilidade='10 painéis de LED em seis capitais da região, 45 dias cada, com 88,3 milhões de impactos.',
-        insight='Painéis de LED em seis capitais da Amazônia Legal, com custo por mil impactos bem abaixo da mediana da mídia exterior de rua: muito alcance por um preço baixo.',
-        campos=dict(
-            grupo='Legacy Mídia Inteligente',
-            campanhas='Agronegócio · Custeio Agrícola.',
-            periodo='27/03 a 30/06/2026 (45 dias por painel)',
-            bonif='Nenhuma no plano.',
-            fontes='Plano geral de campanhas, controle dos projetos do 1º semestre e relatório do veículo. Não está no deck.',
-        ),
-    ),
-]
+# Projetos de 2026 que entram só no relatório (não estão no deck). Hoje
+# nenhum. impactos ou passageiros: quantidade para o custo × mediana.
+EXTRAS_2026 = []
 
 
 # ------------------------------------------------------------------ custo × mediana (mesmas contas de src/data/custo.ts)
@@ -418,7 +410,7 @@ def aba_ano(wb, ano, dados):
     ws['A2'] = ('Valor = desembolso (94%) do controle de investimentos. Entregue = projeto faturado pelo banco e pelas agências, com todas as entregas contratadas; '
                 'na internet, os números vêm da medição dos portais e dos relatórios de entrega. Custo ÷ mediana: 1,00× = na mediana do grupo.')
     ws['A2'].font = F_SUB
-    if ano == 2026:
+    if any(p.get('extra') for p in dados['projetos']):
         ws['A3'] = 'Linhas em bege: projetos que estão só neste relatório, fora do deck.'
         ws['A3'].font = F_SUB
     cabecalho(ws, 4, [t for t, _ in COLS], LARG)
@@ -523,7 +515,7 @@ def aba_resumo(wb, anos, fins, regua):
          f'Aeroportos só contra aeroportos: {aeroporto} por mil passageiros, mediana das compras da Kallas, da JCDecaux em Brasília e da Gol Mídia. Jornal não entra: não há régua de preço por tiragem.'),
         'Recomendação: todos os veículos cumpriram o que foi contratado e estão recomendados para recontratação; os ajustes sugeridos, quando há, estão na coluna Leitura.',
         'Bonificações: itens do plano com valor zero ou marcados como bonificação. O valor de tabela aparece quando o plano soma; não é dinheiro pago.',
-        '2026 inclui a Proposta Legacy, que não está no deck Projetos regionais. Fora do escopo: campanhas (o Fim de Ano · Manifesto tem seção própria no deck, fora dos totais), projetos nacionais e o Climate Protection Fórum.',
+        'Os projetos são os mesmos do deck Projetos regionais. Fora do escopo: campanhas (o Fim de Ano · Manifesto tem seção própria no deck, fora dos totais), projetos nacionais e o Climate Protection Fórum.',
         'Abas: Projetos 2025 e Projetos 2026 (uma linha por projeto) e Detalhe por veículo (uma linha por item do plano).',
     ]
     rr = r + 3

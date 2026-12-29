@@ -6,7 +6,7 @@ contra a mediana do grupo e a recomendação de recontratação. Usa a mesma bas
 e o mesmo visual do deck "Mídias contratadas 2026".
 
 Na capa você escolhe o ano (2025 ou 2026) e o deck inteiro passa a mostrar
-aquele ano: 11 projetos em 2025, 15 em 2026 (e, em 2026, a seção da
+aquele ano: 11 projetos em 2025, 16 em 2026 (e, em 2026, a seção da
 campanha Fim de Ano · Manifesto). O PDF (tecla P) sai só com o
 ano escolhido, com o nome "Projetos regionais 2025" ou "… 2026", e sem os
 botões. O ano também vai no link (`?ano=2025`).
@@ -141,8 +141,9 @@ custo ÷ mediana do grupo, recomendação e leitura. Tem abas de resumo, uma por
 ano e o detalhe por veículo. Itens, valores, situação, visibilidade, custo e
 leitura vêm dos mesmos dados do deck. Grupo por extenso, campanhas, datas,
 bonificações e fontes estão em `scripts/relatorio_projetos.py`, que também
-tem um projeto de 2026 fora do deck, a Proposta Legacy. A campanha Fim de
-Ano não entra na planilha: não é projeto. Para gerar de novo:
+traz os mesmos projetos do deck (a Proposta Legacy, o Kallas do 2º semestre e
+o JCDecaux · Círio entraram no deck em 29/12/2026). A campanha Fim de Ano não
+entra na planilha: não é projeto. Para gerar de novo:
 
 ```
 python -X utf8 scripts/relatorio_projetos.py
