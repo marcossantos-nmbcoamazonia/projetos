@@ -1,8 +1,9 @@
 # Projetos regionais 2025 e 2026 · Banco da Amazônia
 
-Deck do Núcleo de Mídia com os projetos regionais do banco: o que foi
-contratado (plano aprovado) e o que foi entregue, com a prova que existe.
-Usa a mesma base e o mesmo visual do deck "Mídias contratadas 2026".
+Deck do Núcleo de Mídia com os projetos regionais do banco: o veículo, o que
+foi contratado e entregue, a visibilidade trazida para o banco, o custo médio
+contra a mediana do grupo e a recomendação de recontratação. Usa a mesma base
+e o mesmo visual do deck "Mídias contratadas 2026".
 
 Na capa você escolhe o ano (2025 ou 2026) e o deck inteiro passa a mostrar
 aquele ano: 11 projetos em 2025, 13 em 2026. O PDF (tecla P) sai só com o
@@ -21,140 +22,108 @@ Teclas: setas navegam · O grade de slides · P exporta PDF · F tela cheia · R
 
 Cada ano tem o seu arquivo: [src/data/2025.ts](src/data/2025.ts) e
 [src/data/2026.ts](src/data/2026.ts). Os dados foram conferidos à mão nos
-arquivos da pasta `Projetos 2025-2026`: planos aprovados, books e PDFs de
-comprovação, planilhas de veiculação, relatórios dos veículos e o relatório de
-entregas da Escala, recebidos até 28/12/2026. Não há extração automática
-porque as fontes são PDFs de fotos e planilhas em formatos diferentes. Para
-atualizar, edite o arquivo do ano. Totais, barras, selos e a observação final
-são recalculados ([src/data/projetos.ts](src/data/projetos.ts) tem os tipos e
-as contas).
+arquivos da pasta `Projetos 2025-2026` (planos aprovados, planilhas de
+veiculação, painéis de controle das agências, relatórios dos veículos, medição
+dos portais e relatório de entregas da Escala). Não há extração automática
+porque as fontes são PDFs e planilhas em formatos diferentes. Para atualizar,
+edite o arquivo do ano. Totais, barras, gráficos e o resumo final são
+recalculados ([src/data/projetos.ts](src/data/projetos.ts) tem os tipos e as
+contas; [src/data/custo.ts](src/data/custo.ts), o custo × mediana).
 
-Regras (decididas em 28/12/2026):
+Regras de 28/12/2026:
 
 - **Valor**: desembolso (94%) do controle de investimentos.
 - **Cada ano sozinho**: o deck não compara 2025 com 2026.
 - **Escopo**: só projetos com veículos da região; campanhas e projetos
   nacionais ficam de fora. Em 2025 saem Metrópoles, Exame, Veja, portais
   nacionais, Summit Estadão, Brasil 61, Anuário da Agricultura Familiar e
-  Amazônia para Sempre (Globo). Em 2026, o Climate Protection Fórum (pedido
-  de 28/12/2026).
+  Amazônia para Sempre (Globo). Em 2026, o Climate Protection Fórum.
 - **2026, além da primeira lista**: entram a Proposta O Liberal (1º
-  semestre), a Fundação Nazaré 2026 e o Carnaval Amazônico, que estão no
-  relatório de entregas da Escala de 28/12/2026. O Carnaval não tem plano na
-  pasta: os veículos e valores vêm do controle de investimentos consolidado,
-  e as quantidades entregues, do relatório da Escala.
+  semestre), a Fundação Nazaré 2026 e o Carnaval Amazônico. O Carnaval não
+  tem plano na pasta: veículos e valores vêm do controle de investimentos, e
+  as quantidades, do relatório de entregas da Escala.
 - **DOL**: o relatório de 442.363 impressões e 378 cliques é da Proposta
   Diário do Pará (Escala), não do Projeto Diário do Pará (Cálix).
-- **Medição dos portais em 2026**:
-  - O Liberal: a medição de 7,9 milhões de impressões (14/05 a 30/09) cobre
-    exatamente a proposta da Escala e vale como entrega comprovada. O relatório
-    da Escala soma 5,46 milhões.
-  - Roma News: a única medição, de abril, é de outra compra, anterior ao
-    projeto. O portal do Roma fica sem registro.
-- **2025, como cada prova conta**: o controle de execução da agência e o
-  relatório de entregas da Escala, que repetem o plano, contam como
-  informado. O relatório do veículo com as páginas publicadas conta como
-  comprovado. As fotos de abril de 2026 do Kallas (saldo do projeto de 2025)
-  valem como um mês de Belém e de Cuiabá.
-- **Situação de cada item do plano**:
 
-  | Situação | Quando se aplica |
-  |---|---|
-  | comprovado | Foto, book, comprovante de publicação, relatório do veículo com as páginas ou medição dos portais. |
-  | informado | A agência ou o veículo diz que foi ao ar, mas não há comprovante anexado. |
-  | parcial | Só parte foi entregue, contada na mesma unidade do plano. |
-  | no-ar | O período ainda não terminou. |
-  | sem | Não há nenhum registro. |
+Regras de 29/12/2026 (pedido do usuário), que substituem a comprovação:
 
-- **Bonificação**: entra com valor 0. Aparece no cartão, mas não pesa na conta.
-- **Selo do projeto**:
+- **Entregue**: o banco e as agências já faturaram todos os projetos de 2025
+  e 2026, menos os que estão em execução. Projeto faturado tem todas as
+  entregas contratadas realizadas. Não há mais "comprovado", "informado" nem
+  "comprovação parcial".
+- **Internet**: os números de entrega vêm da medição dos portais e dos
+  relatórios de entrega, e entram nas contas de custo.
+- **Em execução**: projeto ainda no período de veiculação ganha a pílula
+  "Em execução" e uma observação no cartão (em 2026, o Roma · Andando pelo
+  Pará, até 31/12).
+- **Saldo**: aparece no cartão do projeto de 2025 que tem saldo (Kallas
+  R$ 680.707,60, Grupo Liberal R$ 440.607,06 e Grupo Roma R$ 59.566,32), com o
+  que foi feito dele em 2026.
+- **Tom**: os textos não apontam culpados nem falam de falta de documento.
+  Cada cartão faz uma leitura do veículo para o banco e cita só pequenos
+  pontos de ajuste.
+- **Bonificação**: entra com valor 0. Aparece no cartão, mas não pesa nas contas.
 
-  | Selo | Regra |
-  |---|---|
-  | Entrega comprovada | 95% ou mais do valor comprovado. |
-  | Entrega informada | 95% ou mais com entrega, contando comprovado e informado. |
-  | Em veiculação | 95% ou mais com entrega, mas uma parte ainda está no ar. |
-  | Comprovação parcial | Só parte do valor tem registro. |
-  | Sem comprovação | Nenhuma parte do valor tem registro. |
+## Recomendação
 
-## Custo-benefício (2026)
+Todos os veículos saíram com o selo "Recomendamos a recontratação", porque
+cumpriram o que foi contratado (decisão de 29/12/2026). Quando há um ponto de
+ajuste (preço acima da mediana, formato a rever), ele aparece no insight do
+cartão. Exemplo: Proposta Diário do Pará, recomendada, com a sugestão de
+comprar por impressão.
 
-Decisão de 28/12/2026: cada projeto de 2026 ganha o selo de custo-benefício do
-deck "Mídias contratadas 2026", com a mesma régua e os mesmos nomes. O selo é
-uma leitura de eficiência, não uma indicação de compra: alguns projetos entram
-pela presença regional. Os projetos de 2025 ficam só com a comprovação, porque
-não há uma régua de custo de 2025.
+## Custo × mediana
 
-A conta está em [src/data/eficiencia.ts](src/data/eficiencia.ts). As
-quantidades de cada projeto ficam em `medidas`, em
-[src/data/2026.ts](src/data/2026.ts).
+Cada cartão tem um gráfico com o custo médio do veículo (barra) contra a
+mediana do grupo (linha tracejada), uma linha por quantidade comparável. O
+slide "Custo × mediana" junta os projetos numa escala só: o que cada um custou
+dividido pelo que custaria pagando a mediana do grupo nas mesmas quantidades
+(1× = na mediana). Vale para os dois anos.
 
-- **Régua**: medianas e referências do snapshot do outro deck (dados até
-  14/12/2026). Mídia exterior: R$ 20,81 por mil impactos e R$ 2,85 por
-  inserção. TV: R$ 426 por inserção. Rádio: R$ 225,60. Portais nacionais:
-  R$ 28,68 por mil impressões, viewability de 80% e cliques em 0,16%.
-  Portais regionais: R$ 19,53, 21% e 0,14%. O número de um projeto não move
-  a régua.
-- **Mídia exterior**: custo até a metade da mediana = destaque; o dobro ou
-  mais = atenção.
-- **TV e rádio**: mostram o custo por inserção, mas ficam sempre no esperado,
-  porque não há dado de audiência.
-- **Portais**: atenção com entrega abaixo de 90%, custo acima de 3× a mediana
-  ou dois sinais ruins (custo acima de 2× a mediana, viewability abaixo de 60%
-  da referência, cliques abaixo da metade). Destaque com dois sinais bons e
-  nenhum ruim.
-- **Jornal**: fica fora, sem tiragem para comparar. Projeto só de jornal
-  comprovado ganha "Entrega comprovada".
-- **Valor medido**: as quantidades dos planos contam como medidas em mídia
-  exterior, TV e rádio, como no outro deck. Nos portais contam a medição ou o
-  relatório de entrega. Com menos de 1/4 do valor medido, o selo é
-  "Necessário solicitar métricas". Com menos da metade, não pode ser "Bom".
-
-| Status | Selo |
-|---|---|
-| Destaque | Bom custo-benefício |
-| No esperado | Custo-benefício médio |
-| Atenção | Baixo custo-benefício |
-| Sem medição | Necessário solicitar métricas |
-| Só jornal comprovado | Entrega comprovada |
-
-De onde vêm as quantidades:
-- **Plano do projeto**: JC Decaux, Eletromídia e Gol.
-- **Ultra OOH**: os dois planos não batem. Fica a linha da Capital de Giro, a
-  mesma do outro deck, que cobre 11% do valor.
-- **Planilhas de veiculação**: Norte Bumbás e Roma.
-- **Medição dos portais**: O Liberal.
-- **Relatórios**: DOL, Nazaré e Carnaval.
-
-No cartão, o selo de baixo é o de custo-benefício, com a linha "Custo" acima
-da tabela. A situação da entrega fica numa pílula pequena ao lado da barra. Há
-também um slide de custo-benefício depois do slide de situação.
-
-O deck não traz recomendação de compra. Usar os dados e decidir o que fazer
-fica a cargo do banco.
+- **Régua**: medianas do deck "Mídias contratadas 2026" (dados até
+  14/12/2026). Mídia exterior de rua: R$ 17,93 por mil impactos e R$ 3,07 por
+  inserção, recalculadas sem as linhas de aeroporto. TV: R$ 426 por inserção.
+  Rádio: R$ 225,60. Portais: R$ 28,68 (nacionais) e R$ 19,53 (regionais) por
+  mil impressões. O número de um projeto não move a régua.
+- **Aeroportos só contra aeroportos**: são mais caros que a mídia de rua. A
+  mediana é a das três compras de aeroporto: Kallas 2025, JCDecaux no
+  aeroporto de Brasília e Gol Mídia, por mil passageiros (R$ 2.110). O fluxo
+  da Gol é 103.524, sem os 12.000 de Altamira, que saiu do plano.
+- **Jornal**: fica fora, porque não há régua de preço por tiragem.
+- **Fora do gráfico do resumo**: projeto em que a parte comparável é menor que
+  10% do valor (Banzeiro, só a rádio) ou que não tem quantidade (só jornal).
+- **De onde vêm as quantidades**: planos (mídia exterior, TV e rádio), painel
+  de controle da Cálix (2025), planilhas de veiculação, medição dos portais e
+  relatórios de entrega. O cartão diz qual em "quantidades:".
+- **Escolhas**: a TV do Círio 2026 conta as 392 inserções entregues; o portal
+  do Roma 2025, a medição de outubro (30,8 mil impressões); o Ultra OOH, a
+  linha da Capital de Giro (11% do valor).
 
 ## Textos
 
-Para editar um texto de leitura (título, leitura do projeto, insight, selo),
+Para editar um texto (título, visibilidade, insight, observação, saldo, selo),
 clique nele com o botão direito. A edição fica neste navegador, na chave
 `deck-projetos-2026:textos`, separada do deck de mídias contratadas, e vale
-só para o ano em tela (o id ganha o ano na frente: `2025.capa.titulo`). Textos
-editados antes do seletor de ano passaram para 2026. Também
+só para o ano em tela (o id ganha o ano na frente: `2025.capa.titulo`). Os campos
+reescritos em 29/12/2026 ganharam ids novos: textos editados antes, com a
+linguagem de comprovação, não voltam. Também
 pode ir para a aba "Textos" de uma planilha, se `VITE_TEXTOS_PLANILHA` estiver
 definida em `.env.local`. Trechos entre `*asteriscos*` saem em destaque.
 
 ## Relatório em planilha
 
-`Relatório dos projetos 2025-2026.xlsx` traz, para cada projeto, veículo ou
-grupo, campanhas que veicularam, período, valor, bonificações e entregas, com
-abas de resumo, detalhe por veículo e pendências. Itens, valores e situação vêm
-dos mesmos dados do deck. Grupo, campanhas, datas, bonificações e fontes estão
-em `scripts/relatorio_projetos.py`, que também tem três projetos de 2026 que
-ficam fora do deck (JCDecaux · Círio 2026, Proposta Legacy e Aeroportos Kallas ·
-2º semestre). Para gerar de novo:
+`Relatório dos projetos 2025-2026.xlsx` traz, para cada projeto: veículo ou
+grupo, campanhas, período, praça, valor, saldo, bonificações, contratado →
+entregue, visibilidade para o banco, situação (Entregue ou Em execução),
+custo ÷ mediana do grupo, recomendação e leitura. Tem abas de resumo, uma por
+ano e o detalhe por veículo. Itens, valores, situação, visibilidade, custo e
+leitura vêm dos mesmos dados do deck. Grupo por extenso, campanhas, datas,
+bonificações e fontes estão em `scripts/relatorio_projetos.py`, que também
+tem três projetos de 2026 fora do deck (JCDecaux · Círio 2026, Proposta Legacy
+e Aeroportos Kallas · 2º semestre, este em execução). Para gerar de novo:
 
 ```
-python scripts/relatorio_projetos.py
+python -X utf8 scripts/relatorio_projetos.py
 ```
 
 A planilha sai com fórmulas sem valor calculado; abrir no Excel e salvar
@@ -165,14 +134,14 @@ calcula os totais.
 | Pasta ou arquivo | O que tem |
 |---|---|
 | `scripts/relatorio_projetos.py`, `scripts/exportar-projetos.mjs` | Relatório em planilha (ver acima) e exportação dos dados do deck em JSON. |
-| `src/data/2025.ts`, `src/data/2026.ts` | Levantamento de cada ano: projetos, itens, textos, ordem dos pares. |
-| `src/data/projetos.ts` | Tipos e contas (partes do valor, selo, por meio). |
-| `src/data/eficiencia.ts` | Custo-benefício: régua do deck Mídias contratadas, regras e textos. |
+| `src/data/2025.ts`, `src/data/2026.ts` | Levantamento de cada ano: projetos, itens, medidas, textos, ordem dos pares. |
+| `src/data/projetos.ts` | Tipos e contas (entrega, saldo, por meio, volume). |
+| `src/data/custo.ts` | Custo × mediana: régua, aeroportos, leituras e índice por projeto. |
 | `src/data/anos.ts` | Junta os dois anos; o ano em tela chega aos slides por contexto. |
-| `src/slides/Abertura.tsx` | Capa com a escolha do ano, números do ano, situação da entrega, investimento por meio. |
-| `src/slides/CustoBeneficio.tsx` | Selo de custo-benefício de cada projeto (só no ano que tem essa leitura). |
+| `src/slides/Abertura.tsx` | Capa com a escolha do ano, números do ano, entregas e recomendação, investimento por meio. |
+| `src/slides/Custo.tsx` | Custo × mediana, um projeto por linha. |
 | `src/slides/Projetos.tsx` | Cartões, dois por slide. Um projeto sozinho no slide ganha um cartão largo. |
-| `src/slides/Fechamento.tsx` | Divisor com a legenda, observação e agradecimento. |
+| `src/slides/Fechamento.tsx` | Divisor com a legenda, resumo final e agradecimento. |
 | `src/slides/editorial.tsx`, `src/deck/` | Gramática visual e motor do deck, iguais aos do deck de mídias contratadas. |
 
 Planos e comprovações (xlsx, pdf) ficam fora do repositório: alguns têm

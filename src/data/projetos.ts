@@ -2,24 +2,22 @@
  * Tipos e contas dos levantamentos de projetos regionais. Os dados de cada ano
  * ficam em 2025.ts e 2026.ts; anos.ts junta os dois para o seletor da capa.
  *
- * Regras (decididas com o usuário em 28/12/2026):
+ * Regras (decididas com o usuário):
  *   - valor = desembolso (94%) do controle de investimentos;
- *   - cada ano é mostrado sozinho, sem comparação entre 2025 e 2026.
- *
- * Situação de cada item do plano:
- *   comprovado  foto, book fotográfico, comprovante de publicação, relatório
- *               do veículo com prints ou medição dos portais;
- *   informado   a agência ou o veículo diz que foi ao ar (planilha de
- *               veiculação ou relatório), sem comprovante anexado;
- *   parcial     parte entregue, na mesma unidade do plano (ex.: 141 de 146);
- *   no-ar       período ainda não terminou;
- *   sem         nenhum registro de entrega.
- * Item bonificado tem valor 0: aparece no cartão, mas não pesa na conta.
+ *   - cada ano é mostrado sozinho, sem comparação entre 2025 e 2026;
+ *   - (29/12/2026) o banco e as agências já faturaram todos os projetos que não
+ *     estão em execução: o que foi contratado está entregue. Não há mais
+ *     "comprovado", "informado" nem "comprovação parcial": cada item é
+ *     "entregue" ou "em execução". Na internet, o cartão traz os números da
+ *     medição ou do relatório de entrega, e o custo é calculado com eles;
+ *   - cada projeto tem um selo de recomendação. Todos os veículos cumpriram o
+ *     contratado e saem recomendados; os pontos de ajuste ficam no texto;
+ *   - o cartão é uma leitura didática do veículo para o banco, sem apontar o
+ *     dedo para ninguém.
  */
 
 export type MeioId = 'ooh' | 'tv' | 'jornal' | 'radio' | 'internet'
-export type SituacaoItem = 'comprovado' | 'informado' | 'parcial' | 'no-ar' | 'sem'
-export type Fonte = 'foto' | 'comprovante' | 'veiculo' | 'veiculado' | 'relatorio' | 'controle' | 'medicao'
+export type SituacaoItem = 'entregue' | 'em-execucao'
 
 export interface Item {
   rotulo: string
@@ -28,17 +26,17 @@ export interface Item {
   valor: number
   /** o que a coluna Valor mostra quando valor = 0; padrão "bônus" */
   valorRotulo?: string
+  /** o que foi contratado */
   plano: string
-  entregue: string
-  situacao: SituacaoItem
-  /** em 'parcial': quanto do valor tem entrega e de que tipo */
-  parcial?: { valor: number; tipo: 'comprovado' | 'informado' }
-  fonte?: Fonte
+  /** o que a coluna Entregue mostra; padrão "Entregue" (internet: os números) */
+  entregue?: string
+  /** padrão 'entregue' */
+  situacao?: SituacaoItem
 }
 
 /**
- * Quantidade usada no custo-benefício (ver eficiencia.ts): uma linha de plano,
- * de medição ou de relatório, com o valor que ela cobre.
+ * Quantidade usada no custo médio do veículo (ver custo.ts): uma linha do
+ * plano, da medição ou do relatório, com o valor que ela cobre.
  */
 export interface Medida {
   rotulo: string
@@ -47,16 +45,22 @@ export interface Medida {
   valor: number
   unidade: 'impactos' | 'insercoes' | 'impressoes'
   quantidade: number
-  /** portais: grupo da régua (o mesmo do deck Mídias contratadas) */
-  grupo?: 'nacional' | 'regional'
-  /** portais: o contratado, na mesma unidade, para a entrega contra o contratado */
+  /**
+   * grupo da mediana: portais nacionais ou regionais (o mesmo do deck Mídias
+   * contratadas); na mídia exterior, 'aeroporto' compara só com aeroportos
+   * (pedido do usuário em 29/12/2026); sem grupo, mídia exterior de rua
+   */
+  grupo?: 'nacional' | 'regional' | 'aeroporto'
+  /** portais: o contratado, na mesma unidade */
   contratado?: number
   /** portais: viewability e taxa de clique medidas */
   va?: number
   ctr?: number
-  /** "plano da Capital de Giro", "medição dos portais"... */
+  /** "plano de mídia", "medição dos portais"... */
   origem: string
 }
+
+export type Recomendacao = 'recomendado'
 
 export interface Projeto {
   id: string
@@ -64,24 +68,34 @@ export interface Projeto {
   /** como aparece no controle de investimentos */
   nomeControle: string
   agencia: 'Cálix' | 'Escala'
+  /** veículo ou grupo, no topo do cartão */
+  grupo: string
+  /** campanha ou projeto que veiculou */
+  campanha: string
   praca: string
-  /** "abr a jul" */
+  /** meses de veiculação: "abr a jul" */
   periodo: string
   /** desembolso do controle de investimentos */
   valor: number
   itens: Item[]
-  texto: string
-  /** frase em linguagem do cliente, no bloco "Insight" do cartão (era o "Ou seja") */
+  /** visibilidade trazida para o banco: o que o público viu, em números */
+  visibilidade: string
+  /** leitura didática do veículo para o banco (bloco "Insight") */
   insight: string
+  /** recomendação de recontratação (todos recomendados, decisão de 29/12/2026) */
+  recomendacao: Recomendacao
+  /** saldo do projeto e onde foi usado */
+  saldo?: { valor: number; texto: string }
+  /** projeto ainda em execução: a observação do cartão */
+  execucao?: string
+  /** por que parte do valor não entra no custo × mediana (programa, jornal...) */
+  semComparacao?: string
   /** observação extra, só no cartão largo */
   nota?: string
   /** meios no topo do cartão, quando os itens não mostram todos (bônus agrupado) */
   meios?: string
-  /**
-   * Quantidades para o custo-benefício. Sem este campo o projeto não tem selo
-   * de custo-benefício (2025); com a lista vazia, o selo sai pelas regras.
-   */
-  medidas?: Medida[]
+  /** quantidades para o custo médio × mediana do grupo */
+  medidas: Medida[]
 }
 
 export const MEIOS: Record<MeioId, string> = {
@@ -90,16 +104,6 @@ export const MEIOS: Record<MeioId, string> = {
   jornal: 'Jornal',
   radio: 'Rádio',
   internet: 'Internet',
-}
-
-export const FONTES: Record<Fonte, string> = {
-  foto: 'fotos e books do veículo',
-  comprovante: 'comprovantes de publicação',
-  veiculo: 'relatórios do próprio veículo',
-  veiculado: 'planilha de veiculação da agência',
-  relatorio: 'relatório de entrega da agência',
-  controle: 'controle de execução da agência',
-  medicao: 'medição dos portais',
 }
 
 export type Ano = 2025 | 2026
@@ -122,88 +126,71 @@ export interface Levantamento {
 
 // ------------------------------------------------------------- contas
 
-export interface Partes {
-  comprovado: number
-  informado: number
-  noAr: number
-  sem: number
-}
+export const situacaoItem = (i: Item): SituacaoItem => i.situacao ?? 'entregue'
 
-/** Quanto do valor de um item está em cada situação. */
-export function partesItem(i: Item): Partes {
-  const p: Partes = { comprovado: 0, informado: 0, noAr: 0, sem: 0 }
-  if (i.situacao === 'comprovado') p.comprovado = i.valor
-  else if (i.situacao === 'informado') p.informado = i.valor
-  else if (i.situacao === 'no-ar') p.noAr = i.valor
-  else if (i.situacao === 'sem') p.sem = i.valor
-  else if (i.parcial) {
-    p[i.parcial.tipo] = i.parcial.valor
-    p.sem = i.valor - i.parcial.valor
-  } else p.sem = i.valor
-  return p
-}
-
-export function somar(lista: Partes[]): Partes {
-  return lista.reduce(
-    (a, p) => ({ comprovado: a.comprovado + p.comprovado, informado: a.informado + p.informado, noAr: a.noAr + p.noAr, sem: a.sem + p.sem }),
-    { comprovado: 0, informado: 0, noAr: 0, sem: 0 },
-  )
+export interface Entrega {
+  entregue: number
+  emExecucao: number
 }
 
 /**
- * Partes do projeto, na escala do valor do controle. Os itens somam o plano,
- * que em quatro projetos de 2025 não bate com o controle (Kallas, Diário do
- * Pará, Grupo Roma e Horizonte); a proporção é aplicada ao valor.
+ * Quanto do valor do projeto está entregue e quanto em execução, na escala do
+ * valor do controle (os itens somam o plano, que em quatro projetos de 2025
+ * não bate com o controle: Kallas, Diário do Pará, Grupo Roma e Horizonte).
+ * Bônus não pesa; um projeto com observação de execução e só bônus em
+ * execução conta inteiro como entregue.
  */
-export function partesProjeto(p: Projeto): Partes {
-  const s = somar(p.itens.map(partesItem))
-  const base = s.comprovado + s.informado + s.noAr + s.sem
-  if (!base) return { comprovado: 0, informado: 0, noAr: 0, sem: p.valor }
+export function entregaProjeto(p: Projeto): Entrega {
+  const pagos = p.itens.filter((i) => i.valor > 0)
+  const base = pagos.reduce((a, i) => a + i.valor, 0)
+  if (!base) return { entregue: p.valor, emExecucao: 0 }
+  const exec = pagos.filter((i) => situacaoItem(i) === 'em-execucao').reduce((a, i) => a + i.valor, 0)
   const k = p.valor / base
-  return { comprovado: s.comprovado * k, informado: s.informado * k, noAr: s.noAr * k, sem: s.sem * k }
+  return { entregue: (base - exec) * k, emExecucao: exec * k }
 }
 
-export type SituacaoProjeto = 'comprovada' | 'informada' | 'em-veiculacao' | 'parcial' | 'sem'
+export type SituacaoProjeto = 'entregue' | 'em-execucao'
 
-/** Selo do projeto pela parte do valor que tem entrega. */
-export function situacaoProjeto(p: Projeto): SituacaoProjeto {
-  const s = partesProjeto(p)
-  const f = (v: number) => v / p.valor
-  if (f(s.comprovado) >= 0.95) return 'comprovada'
-  if (f(s.comprovado + s.informado + s.noAr) >= 0.95) return s.noAr > 0 ? 'em-veiculacao' : 'informada'
-  if (s.comprovado + s.informado > 0) return 'parcial'
-  return 'sem'
-}
+export const situacaoProjeto = (p: Projeto): SituacaoProjeto =>
+  p.execucao || p.itens.some((i) => situacaoItem(i) === 'em-execucao') ? 'em-execucao' : 'entregue'
 
 export interface Resumo {
   total: number
-  partes: Partes
+  entrega: Entrega
   porAgencia: { agencia: Projeto['agencia']; valor: number; projetos: number }[]
   /** investimento por meio, somando os itens pagos de todos os projetos */
-  porMeio: { id: MeioId; rotulo: string; valor: number; partes: Partes; projetos: number }[]
-  /** itens pagos sem nenhum registro, do maior para o menor */
-  semRegistro: { p: Projeto; i: Item; sem: number }[]
+  porMeio: { id: MeioId; rotulo: string; valor: number; emExecucao: number; projetos: number }[]
+  /** saldos dos projetos */
+  saldo: number
+  /** volume pago com quantidade (das medidas): o que o banco comprou de visibilidade */
+  volume: { impactos: number; insercoes: number; impressoes: number }
 }
 
 export function resumir(projetos: Projeto[]): Resumo {
   const porMeio = (Object.keys(MEIOS) as MeioId[])
     .map((id) => {
       const doMeio = projetos.flatMap((p) => p.itens.filter((i) => i.meio === id && i.valor > 0).map((i) => ({ p, i })))
-      const partes = somar(doMeio.map(({ i }) => partesItem(i)))
       return {
         id,
         rotulo: MEIOS[id],
-        valor: partes.comprovado + partes.informado + partes.noAr + partes.sem,
-        partes,
+        valor: doMeio.reduce((a, { i }) => a + i.valor, 0),
+        emExecucao: doMeio.filter(({ i }) => situacaoItem(i) === 'em-execucao').reduce((a, { i }) => a + i.valor, 0),
         projetos: new Set(doMeio.map(({ p }) => p.id)).size,
       }
     })
     .filter((m) => m.valor > 0)
     .sort((a, b) => b.valor - a.valor)
 
+  const medidas = projetos.flatMap((p) => p.medidas)
+  const somaUnidade = (f: (m: Medida) => boolean) => medidas.filter(f).reduce((a, m) => a + m.quantidade, 0)
+  const entregas = projetos.map(entregaProjeto)
+
   return {
     total: projetos.reduce((a, p) => a + p.valor, 0),
-    partes: somar(projetos.map(partesProjeto)),
+    entrega: {
+      entregue: entregas.reduce((a, e) => a + e.entregue, 0),
+      emExecucao: entregas.reduce((a, e) => a + e.emExecucao, 0),
+    },
     porAgencia: (['Cálix', 'Escala'] as const)
       .map((agencia) => ({
         agencia,
@@ -212,9 +199,11 @@ export function resumir(projetos: Projeto[]): Resumo {
       }))
       .filter((a) => a.projetos > 0),
     porMeio,
-    semRegistro: projetos
-      .flatMap((p) => p.itens.map((i) => ({ p, i, sem: partesItem(i).sem })))
-      .filter((x) => x.sem > 0)
-      .sort((a, b) => b.sem - a.sem),
+    saldo: projetos.reduce((a, p) => a + (p.saldo?.valor ?? 0), 0),
+    volume: {
+      impactos: somaUnidade((m) => m.meio === 'ooh' && m.unidade === 'impactos'),
+      insercoes: somaUnidade((m) => (m.meio === 'tv' || m.meio === 'radio') && m.unidade === 'insercoes'),
+      impressoes: somaUnidade((m) => m.meio === 'internet'),
+    },
   }
 }

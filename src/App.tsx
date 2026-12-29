@@ -3,10 +3,10 @@ import { Deck } from './deck/Deck'
 import type { FonteSlide, SlideDef } from './deck/types'
 import { ANO_PADRAO, ContextoAno, DADOS, ehAno } from './data/anos'
 import type { Ano } from './data/projetos'
-import { Capa, InvestimentoMeios, Numeros, Situacao } from './slides/Abertura'
-import { CustoBeneficio, temCustoBeneficio } from './slides/CustoBeneficio'
+import { Capa, Entregas, InvestimentoMeios, Numeros } from './slides/Abertura'
+import { CustoMediana } from './slides/Custo'
 import { ParProjetos, slidesDeProjetos } from './slides/Projetos'
-import { DivisorProjetos, Obrigado, Observacao } from './slides/Fechamento'
+import { DivisorProjetos, Obrigado, Resumo } from './slides/Fechamento'
 import { dataCurta } from './slides/ui'
 import { ContextoPrefixoTexto, ContextoSlide, ProvedorTextos } from './textos/Textos'
 
@@ -21,11 +21,12 @@ function anoInicial(): Ano {
 }
 
 /**
- * Mesma estrutura do deck "Mídias contratadas 2026": o ano em números, a
- * situação da entrega, o custo-benefício (2026), o investimento por meio, um
- * divisor e dois projetos por slide. A capa escolhe o ano (2025 ou 2026) e o deck inteiro passa a
- * desenhar aquele levantamento; o PDF sai só com o ano escolhido. Os textos
- * são editáveis com o botão direito, separados por ano.
+ * O ano em números, as entregas (entregue ou em execução, com a
+ * recomendação), o custo de cada veículo contra a mediana do grupo, o
+ * investimento por meio, um divisor, dois projetos por slide e um resumo. A
+ * capa escolhe o ano (2025 ou 2026) e o deck inteiro passa a desenhar aquele
+ * levantamento; o PDF sai só com o ano escolhido. Os textos são editáveis com
+ * o botão direito, separados por ano.
  */
 export default function App() {
   const [ano, setAno] = useState<Ano>(anoInicial)
@@ -66,13 +67,12 @@ export default function App() {
     return [
       def('capa', 'Capa', Capa),
       def('numeros', `${L.ano} em números`, Numeros),
-      def('situacao', 'Situação da entrega', Situacao),
-      // custo-benefício só no ano que tem essa leitura (2026)
-      ...(temCustoBeneficio(L.projetos) ? [def('custo-beneficio', 'Custo-benefício', CustoBeneficio)] : []),
+      def('entregas', 'Entregas', Entregas),
+      def('custo-mediana', 'Custo × mediana', CustoMediana),
       def('investimentos', 'Investimento por meio', InvestimentoMeios),
       def('divisor-projetos', 'Por projeto', DivisorProjetos),
       ...porProjeto,
-      def('observacao', 'Observação', Observacao),
+      def('resumo', 'Em resumo', Resumo),
       def('obrigado', 'Obrigado', Obrigado),
     ]
   }, [L, fonte])

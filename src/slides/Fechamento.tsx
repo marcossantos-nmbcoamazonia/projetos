@@ -1,23 +1,24 @@
 /**
- * Divisor da seção "Por projeto" (com a legenda dos selos), a observação sobre
- * o que ainda não tem registro e o obrigado. Como no deck de mídias
- * contratadas, não há recomendação de compra: decidir fica a cargo do banco.
+ * Divisor da seção "Por projeto" (com a legenda do cartão), o resumo final e
+ * o obrigado. O resumo é um apanhado simples do que a apresentação trouxe
+ * (pedido do usuário em 29/12/2026): entregas, visibilidade, custo e
+ * recomendação. Cada ponto é editável.
  */
 import type { ReactNode } from 'react'
 import { useAno } from '../data/anos'
-import { eficiencia, type Selo } from '../data/eficiencia'
-import { situacaoProjeto, type SituacaoProjeto } from '../data/projetos'
+import { indiceCusto } from '../data/custo'
+import { situacaoProjeto } from '../data/projetos'
 import { Editavel } from '../textos/Textos'
-import { Assinatura, Eyebrow, Folhagem, MARGEM, Nota, Palco } from './editorial'
+import { Assinatura, Eyebrow, Folhagem, LARGURA_UTIL, MARGEM, Nota, Palco } from './editorial'
 import { SECAO } from './Abertura'
-import { brl, corRotuloSelo, dataCurta, ITEM, SELO, SITUACAO } from './ui'
+import { brl, corRotuloSelo, ENTREGA, juntar, LegendaCusto, LINHA, RECOMENDACAO } from './ui'
 
 function Divisor({ id, titulo, subtitulo, foto, posicao, children }: { id: string; titulo: string; subtitulo: string; foto: string; posicao: string; children?: ReactNode }) {
   const { L } = useAno()
   return (
     <Palco foto={foto} alt="" posicao={posicao} veu="esquerda" escurecer={0.2}>
       <Folhagem lado="direita" largura={700} opacidade={0.85} />
-      <div style={{ position: 'absolute', left: MARGEM, top: 150, width: 780 }}>
+      <div style={{ position: 'absolute', left: MARGEM, top: 140, width: 800 }}>
         <Eyebrow>{L.ano}</Eyebrow>
         <Editavel
           as="h2"
@@ -29,7 +30,7 @@ function Divisor({ id, titulo, subtitulo, foto, posicao, children }: { id: strin
         <div style={{ width: 96, height: 3, background: 'var(--verde-neon)', margin: '30px 0 22px' }} />
         <Editavel
           as="p"
-          id={`${id}.subtitulo`}
+          id={`${id}.texto`}
           campo="Subtítulo do divisor"
           padrao={subtitulo}
           style={{ margin: 0, fontSize: 21, lineHeight: 1.45, fontWeight: 300, color: 'rgb(245 240 226 / 78%)' }}
@@ -43,90 +44,107 @@ function Divisor({ id, titulo, subtitulo, foto, posicao, children }: { id: strin
 export function DivisorProjetos() {
   const { L } = useAno()
   const projetos = L.projetos
-  // só entram na legenda os selos que algum cartão usa: o de custo-benefício
-  // quando o ano tem essa leitura (2026), senão o da situação da entrega
-  const selos = new Set(projetos.map((p) => eficiencia(p)?.selo).filter((s): s is Selo => !!s))
-  const usados = new Set(projetos.map(situacaoProjeto))
-  const itens = selos.size
-    ? (Object.keys(SELO) as Selo[]).filter((k) => selos.has(k)).map((k) => ({ k, ...SELO[k] }))
-    : (Object.keys(SITUACAO) as SituacaoProjeto[]).filter((k) => usados.has(k)).map((k) => ({ k, ...SITUACAO[k] }))
+  const temExecucao = projetos.some((p) => situacaoProjeto(p) === 'em-execucao')
+  const legenda: { k: string; rotulo: ReactNode; regra: string }[] = [
+    { k: 'rec', rotulo: <span style={{ color: corRotuloSelo(RECOMENDACAO.recomendado) }}>{RECOMENDACAO.recomendado.rotulo}</span>, regra: RECOMENDACAO.recomendado.regra },
+    { k: 'ent', rotulo: <span style={{ color: corRotuloSelo(ENTREGA.entregue) }}>{ENTREGA.entregue.rotulo}</span>, regra: ENTREGA.entregue.regra },
+    ...(temExecucao ? [{ k: 'exe', rotulo: <span style={{ color: corRotuloSelo(ENTREGA['em-execucao']) }}>{ENTREGA['em-execucao'].rotulo}</span>, regra: ENTREGA['em-execucao'].regra }] : []),
+    { k: 'custo', rotulo: <span style={{ color: 'var(--verde-neon)' }}>Custo × mediana</span>, regra: 'custo médio do veículo contra a mediana do mesmo grupo' },
+  ]
   return (
     <Divisor
       id="divisor.projetos"
       titulo="Por projeto"
-      subtitulo={
-        selos.size
-          ? `Os ${projetos.length} projetos, dois por slide: o que estava no plano, o que foi entregue, de onde vem a prova e o custo-benefício.`
-          : `Os ${projetos.length} projetos, dois por slide: o que estava no plano, o que foi entregue e de onde vem a prova.`
-      }
+      subtitulo={`Os ${projetos.length} projetos, dois por slide: o veículo, o que foi contratado e entregue, a visibilidade para o banco, o custo contra a mediana do grupo e a nossa recomendação.`}
       foto="/assets/retrato-1.jpg"
       posicao="62% 26%"
     >
-      <div style={{ marginTop: 34, display: 'grid', gridTemplateColumns: '230px 1fr', rowGap: 10, columnGap: 16, alignItems: 'center' }}>
-        {itens.map((x) => (
+      <div style={{ marginTop: 32, display: 'grid', gridTemplateColumns: '290px 1fr', rowGap: 10, columnGap: 16, alignItems: 'center' }}>
+        {legenda.map((x) => (
           <div key={x.k} style={{ display: 'contents' }}>
-            <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: corRotuloSelo(x) }}>{x.rotulo}</span>
+            <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>{x.rotulo}</span>
             <span style={{ fontSize: 14, color: 'rgb(245 240 226 / 72%)' }}>{x.regra}</span>
           </div>
         ))}
       </div>
-      <div style={{ marginTop: 22, display: 'flex', gap: 18, alignItems: 'center', fontSize: 13, color: 'rgb(245 240 226 / 60%)' }}>
-        <span>Em cada item do plano:</span>
-        {(['comprovado', 'informado', 'no-ar', 'sem'] as const).filter((k) => projetos.some((p) => p.itens.some((i) => i.situacao === k || i.parcial?.tipo === k))).map((k) => (
-          <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 4, background: ITEM[k].marca }} />
-            {ITEM[k].rotulo.toLowerCase()}
-          </span>
-        ))}
+      <div style={{ marginTop: 16 }}>
+        <LegendaCusto style={{ fontSize: 13 }} />
       </div>
-      <Nota style={{ marginTop: 16, maxWidth: 740 }}>
-        Prova de entrega: fotos e books dos veículos, comprovantes de publicação, planilhas de veiculação das agências, relatório de entrega e medição dos portais, recebidos até {dataCurta(L.dadosAte)}.
-        {selos.size > 0 && ' O selo de custo-benefício é leitura de eficiência, com a régua do deck Mídias contratadas, e não indicação de compra.'}
+      <Nota style={{ marginTop: 14, maxWidth: 760 }}>
+        Mediana do grupo: régua do deck Mídias contratadas 2026, a mesma para os dois anos; aeroportos comparados só com aeroportos. Na internet, os números vêm da medição dos portais e dos relatórios de entrega.
       </Nota>
     </Divisor>
   )
 }
 
-// ------------------------------------------------------------ observação
+// ------------------------------------------------------------------ resumo
 
-/** O que ainda não tem nenhum registro: fato, não lista de ações. */
-export function Observacao() {
+/** 25,7 milhões · 3.056 · 297 mil */
+function quantidade(v: number): string {
+  const nf = (casas: number) => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: casas })
+  if (v >= 1e6) return `${nf(1).format(v / 1e6)} milhões`
+  if (v >= 1e4) return `${nf(0).format(v / 1e3)} mil`
+  return nf(0).format(v)
+}
+
+/** Apanhado do que a apresentação trouxe, em quatro pontos. */
+export function Resumo() {
   const { L, R } = useAno()
-  const T = R.partes
-  // somado por projeto: um projeto com vários itens sem registro aparece uma vez
-  const porProjeto = new Map<string, { nome: string; sem: number }>()
-  for (const x of R.semRegistro) {
-    const atual = porProjeto.get(x.p.id) ?? { nome: x.p.nome, sem: 0 }
-    atual.sem += (x.sem / x.p.itens.reduce((a, i) => a + i.valor, 0)) * x.p.valor
-    porProjeto.set(x.p.id, atual)
-  }
-  const maiores = [...porProjeto.values()]
-    .sort((a, b) => b.sem - a.sem)
-    .slice(0, 4)
-    .map((x) => `${x.nome}, ${brl(x.sem)}`)
-  const informado = T.informado > 0 ? ` Outros ${brl(T.informado)} têm a entrega só informada pela agência ou pelo veículo, sem comprovante.` : ''
+  const ps = L.projetos
+  const emExecucao = ps.filter((p) => situacaoProjeto(p) === 'em-execucao')
+  const indices = ps.map((p) => ({ p, i: indiceCusto(p) })).filter((x) => x.i && x.i.cobertura >= 0.1) as { p: (typeof ps)[number]; i: NonNullable<ReturnType<typeof indiceCusto>> }[]
+  const naMediana = indices.filter((x) => x.i.razao <= 1.05).length
+  const acima = indices.filter((x) => x.i.razao > 1.05).sort((a, b) => b.i.razao - a.i.razao).slice(0, 2).map((x) => x.p.nome)
+  const temJornal = ps.some((p) => p.itens.some((i) => i.meio === 'jornal' && i.valor > 0))
+  const v = R.volume
+  const temAeroporto = ps.some((p) => p.medidas.some((m) => m.grupo === 'aeroporto'))
+  const recomendados = ps.filter((p) => p.recomendacao === 'recomendado').length
+
+  const entregas =
+    (emExecucao.length
+      ? `Todas as entregas contratadas foram realizadas; ${juntar(emExecucao.map((p) => p.nome))} segue no ar até o fim do período.`
+      : 'Todas as entregas contratadas foram realizadas.') +
+    (R.saldo > 0 ? ` O saldo de ${brl(R.saldo)} de ${ps.filter((p) => p.saldo).length} projetos foi aproveitado nas campanhas seguintes.` : '')
+  const partesVolume = [
+    v.impactos > 0 && `${quantidade(v.impactos)} de impactos em mídia exterior${temAeroporto ? ' e aeroportos' : ''}`,
+    v.insercoes > 0 && `${quantidade(v.insercoes)} inserções de TV e rádio`,
+    v.impressoes > 0 && `${quantidade(v.impressoes)} de impressões em portais`,
+  ].filter((x): x is string => !!x)
+  const visibilidade = `Só no que foi pago, a marca do banco teve ${juntar(partesVolume)}${temJornal ? ', além dos anúncios nos jornais do Pará' : ''}. As bonificações ampliaram esse alcance.`
+  const custo =
+    `${naMediana} de ${indices.length} veículos ficaram na mediana do grupo ou abaixo.` +
+    (acima.length ? ` Os que ficaram acima, como ${juntar(acima)}, têm o motivo no cartão e são os pontos a negociar na próxima compra.` : '')
+  const recomendacao = `Recomendamos a recontratação dos ${recomendados} veículos: todos cumpriram o que foi contratado. Os ajustes sugeridos estão em cada cartão.`
+
+  const pontos = [
+    { id: 'entregas', titulo: 'Entregas', texto: entregas },
+    { id: 'visibilidade', titulo: 'Visibilidade', texto: visibilidade },
+    { id: 'custo', titulo: 'Custo', texto: custo },
+    { id: 'recomendacao', titulo: 'Recomendação', texto: recomendacao },
+  ]
   return (
     <Palco veu="nenhum" textura="/assets/mosaico-3.jpg">
-      <div style={{ position: 'absolute', left: MARGEM, top: 190, width: 980 }}>
-        <Eyebrow>Observação</Eyebrow>
+      <div style={{ position: 'absolute', left: MARGEM, top: 70, width: LARGURA_UTIL }}>
+        <Eyebrow>Em resumo</Eyebrow>
         <Editavel
           as="h2"
-          id="observacao.titulo"
-          campo="Observação"
-          padrao={`*${brl(T.sem)}* dos projetos ainda não têm nenhum registro de entrega.`}
-          style={{ margin: '22px 0 0', fontSize: 46, lineHeight: 1.14, fontWeight: 300, letterSpacing: '-0.025em', color: 'var(--areia)' }}
-        />
-        <div style={{ width: 96, height: 3, background: 'var(--verde-neon)', margin: '34px 0 24px' }} />
-        <Editavel
-          as="p"
-          id="observacao.texto"
-          campo="Detalhe da observação"
-          padrao={`Sem registro quer dizer que não chegou foto, comprovante, planilha de veiculação nem medição. Por projeto: ${maiores.join('; ')}.${informado}`}
-          style={{ margin: 0, maxWidth: 860, fontSize: 20, lineHeight: 1.5, fontWeight: 300, color: 'rgb(245 240 226 / 78%)' }}
+          id="resumo.titulo"
+          campo="Título do resumo"
+          padrao={`*${ps.length} projetos regionais*, ${brl(R.total)} investidos`}
+          style={{ margin: '16px 0 0', fontSize: 44, lineHeight: 1.1, fontWeight: 300, letterSpacing: '-0.025em', color: 'var(--areia)' }}
         />
       </div>
-      <Nota style={{ position: 'absolute', left: MARGEM, top: 640, width: 1112 }}>
-        Levantamento de {dataCurta(L.levantadoEm)} nos arquivos recebidos das agências e dos veículos até {dataCurta(L.dadosAte)} · Valores: desembolso do controle de investimentos.
+      <div style={{ position: 'absolute', left: MARGEM, top: 200, width: LARGURA_UTIL }}>
+        {pontos.map((x, n) => (
+          <div key={x.id} style={{ display: 'grid', gridTemplateColumns: '64px 200px 1fr', columnGap: 20, alignItems: 'baseline', padding: '16px 0', borderTop: LINHA }}>
+            <span style={{ fontSize: 30, fontWeight: 300, color: 'var(--lima)', fontVariantNumeric: 'tabular-nums' }}>{String(n + 1).padStart(2, '0')}</span>
+            <span style={{ fontSize: 21, fontWeight: 500, color: 'var(--areia)' }}>{x.titulo}</span>
+            <Editavel as="p" id={`resumo.${x.id}`} campo={`Resumo · ${x.titulo}`} padrao={x.texto} style={{ margin: 0, fontSize: 17, lineHeight: 1.5, fontWeight: 300, color: 'rgb(245 240 226 / 84%)' }} />
+          </div>
+        ))}
+      </div>
+      <Nota style={{ position: 'absolute', left: MARGEM, top: 618, width: LARGURA_UTIL }}>
+        Valores: desembolso do controle de investimentos · Volumes: quantidades pagas dos planos, da medição dos portais e dos relatórios de entrega.
       </Nota>
       <Assinatura periodo={String(L.ano)} secao={SECAO} />
     </Palco>

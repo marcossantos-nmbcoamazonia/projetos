@@ -1,14 +1,14 @@
 /**
  * Abertura no formato do deck "Mídias contratadas 2026": capa (com a escolha
- * do ano), o ano em números, a situação da entrega por projeto e o
+ * do ano), o ano em números, as entregas e a recomendação de cada projeto e o
  * investimento por meio.
  */
 import { ANOS, useAno } from '../data/anos'
-import { partesProjeto, situacaoProjeto } from '../data/projetos'
+import { situacaoProjeto } from '../data/projetos'
 import { useModoEstatico } from '../deck/modoEstatico'
 import { Editavel } from '../textos/Textos'
 import { Assinatura, Eyebrow, Folhagem, LARGURA_UTIL, MARGEM, Nota, NumeroHeroi, Palco } from './editorial'
-import { BarraPartes, brl, brlCheio, Cabecalho, dataCurta, FaixaKpis, COR_PARTE, inteiro, LegendaPartes, LINHA, pct, SeloSituacao, TEXTO_FRACO, Tabela } from './ui'
+import { BarraEntrega, brl, brlCheio, Cabecalho, COR_ENTREGA, dataCurta, FaixaKpis, inteiro, juntar, LegendaEntrega, LINHA, pct, SeloEntrega, SeloRecomendacao, TEXTO_FRACO, Tabela } from './ui'
 
 export const SECAO = 'Projetos regionais'
 
@@ -81,7 +81,7 @@ export function Capa() {
           as="p"
           id="capa.subtitulo"
           campo="Subtítulo da capa"
-          padrao="O que foi contratado e o que foi entregue"
+          padrao="O que foi contratado, o que foi entregue e o que recomendamos"
           style={{ margin: 0, fontSize: 26, fontWeight: 300, color: 'rgb(245 240 226 / 80%)' }}
         />
         <p style={{ margin: '10px 0 0', fontSize: 18, fontWeight: 400, color: 'rgb(245 240 226 / 58%)' }}>
@@ -147,30 +147,45 @@ export function Numeros() {
   )
 }
 
-// ------------------------------------------------------- situação da entrega
+// ------------------------------------------------------------------ entregas
 
-export function Situacao() {
+/**
+ * Todos os projetos que não estão em execução foram faturados: as entregas
+ * contratadas foram realizadas (decisão do usuário em 29/12/2026). A tabela
+ * traz a entrega e a recomendação de cada projeto.
+ */
+export function Entregas() {
   const { L, R } = useAno()
-  const { total, partes: T } = R
+  const { total, entrega: E } = R
   const linhas = [...L.projetos].sort((a, b) => b.valor - a.valor)
-  // até 11 linhas cabem entre a faixa de números e a nota
-  const alturaLinha = Math.min(31, Math.floor(340 / Math.max(linhas.length, 1)))
-  const fr = (v: number) => pct(v / total, 0)
+  const emExecucao = linhas.filter((p) => situacaoProjeto(p) === 'em-execucao')
+  const recomendados = linhas.filter((p) => p.recomendacao === 'recomendado').length
+  const comSaldo = linhas.filter((p) => p.saldo)
+  // até 13 linhas cabem entre a faixa de números e a nota
+  const alturaLinha = Math.min(31, Math.floor(344 / Math.max(linhas.length, 1)))
   return (
     <Palco veu="nenhum" textura="/assets/mosaico-3.jpg">
       <Cabecalho
-        secao="Entrega"
+        secao="Entregas"
         largura={1112}
-        titulo={<Editavel id="situacao.titulo" campo="Título" padrao={`*${brl(T.comprovado)}* com entrega comprovada, de ${brl(total)}`} />}
+        titulo={
+          <Editavel
+            id="entregas.titulo"
+            campo="Título"
+            padrao={emExecucao.length ? '*Todas as entregas* dos projetos encerrados foram realizadas' : '*Todas as entregas* contratadas foram realizadas'}
+          />
+        }
       />
       <FaixaKpis
         top={160}
         tamanho={24}
         itens={[
-          { rotulo: 'Comprovado', valor: brl(T.comprovado), detalhe: `${fr(T.comprovado)} · foto, comprovante ou medição`, cor: 'var(--lima)', marca: COR_PARTE.comprovado },
-          { rotulo: 'Informado', valor: brl(T.informado), detalhe: `${fr(T.informado)} · pela agência ou pelo veículo`, marca: COR_PARTE.informado },
-          ...(T.noAr > 0 ? [{ rotulo: 'Em veiculação', valor: brl(T.noAr), detalhe: `${fr(T.noAr)} · ainda no ar`, marca: COR_PARTE.noAr }] : []),
-          { rotulo: 'Sem registro', valor: brl(T.sem), detalhe: `${fr(T.sem)} · nenhuma prova de entrega`, marca: COR_PARTE.sem },
+          { rotulo: 'Entregue', valor: brl(E.entregue), detalhe: `${pct(E.entregue / total, 0)} do valor · ${linhas.length - emExecucao.length} projetos encerrados`, cor: 'var(--lima)', marca: COR_ENTREGA.entregue },
+          ...(E.emExecucao > 0
+            ? [{ rotulo: 'Em execução', valor: brl(E.emExecucao), detalhe: `${juntar(emExecucao.map((p) => p.nome))}, até o fim do período`, marca: COR_ENTREGA['em-execucao'] }]
+            : []),
+          { rotulo: 'Recomendados', valor: `${recomendados} de ${linhas.length}`, detalhe: 'veículos que cumpriram o contratado' },
+          ...(R.saldo > 0 ? [{ rotulo: 'Saldo', valor: brl(R.saldo), detalhe: `${comSaldo.length} projetos, usado nas campanhas seguintes` }] : []),
         ]}
       />
       <Tabela
@@ -181,27 +196,15 @@ export function Situacao() {
         chave={(p) => p.id}
         colunas={[
           { titulo: 'Projeto', largura: '1fr', render: (p) => p.nome },
-          { titulo: 'Agência', largura: '70px', render: (p) => <span style={{ color: TEXTO_FRACO }}>{p.agencia}</span> },
+          { titulo: 'Veículo / grupo', largura: '260px', render: (p) => <span style={{ color: TEXTO_FRACO }}>{p.grupo}</span> },
           { titulo: 'Período', largura: '116px', render: (p) => <span style={{ color: TEXTO_FRACO }}>{p.periodo}</span> },
-          { titulo: 'Valor', largura: '104px', alinhar: 'right', render: (p) => brlCheio(p.valor) },
-          {
-            titulo: 'Valor com entrega',
-            largura: '218px',
-            render: (p) => {
-              const s = partesProjeto(p)
-              return (
-                <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <BarraPartes partes={s} altura={8} style={{ flex: 1 }} />
-                  <span style={{ minWidth: 40, textAlign: 'right', color: 'var(--areia)' }}>{pct((s.comprovado + s.informado) / p.valor, 0)}</span>
-                </span>
-              )
-            },
-          },
-          { titulo: 'Situação', largura: '190px', render: (p) => <SeloSituacao tipo={situacaoProjeto(p)} compacto /> },
+          { titulo: 'Investido', largura: '104px', alinhar: 'right', render: (p) => brlCheio(p.valor) },
+          { titulo: 'Entrega', largura: '118px', render: (p) => <SeloEntrega tipo={situacaoProjeto(p)} compacto /> },
+          { titulo: 'Recomendação', largura: '132px', render: (p) => <SeloRecomendacao tipo={p.recomendacao} compacto /> },
         ]}
       />
       <Nota style={{ position: 'absolute', left: MARGEM, top: 640, width: LARGURA_UTIL }}>
-        Percentual = parte do valor com entrega comprovada ou informada. Bonificações aparecem nos cartões de cada projeto, mas não pesam na conta.
+        Projetos faturados pelo banco e pelas agências. Na internet, a entrega traz os números da medição dos portais e dos relatórios de entrega. Bonificações aparecem nos cartões de cada projeto.
       </Nota>
       <Assinatura periodo={String(L.ano)} secao={SECAO} />
     </Palco>
@@ -212,9 +215,10 @@ export function Situacao() {
 
 export function InvestimentoMeios() {
   const { L, R } = useAno()
-  const { total, partes: T, porMeio } = R
+  const { total, porMeio } = R
   const max = Math.max(...porMeio.map((m) => m.valor), 1)
   const maior = porMeio[0]
+  const temExecucao = porMeio.some((m) => m.emExecucao > 0)
   return (
     <Palco veu="nenhum" textura="/assets/mosaico-1.jpg">
       <Cabecalho
@@ -234,11 +238,12 @@ export function InvestimentoMeios() {
             <div>
               <div style={{ fontSize: 20, fontWeight: 500, color: 'var(--areia)' }}>{m.rotulo}</div>
               <div style={{ fontSize: 12.5, color: TEXTO_FRACO, marginTop: 3 }}>
-                {m.projetos} {m.projetos === 1 ? 'projeto' : 'projetos'} · {pct((m.partes.comprovado + m.partes.informado) / m.valor, 0)} com entrega
+                {m.projetos} {m.projetos === 1 ? 'projeto' : 'projetos'}
+                {m.emExecucao > 0 ? ` · ${brl(m.emExecucao)} em execução` : ''}
               </div>
             </div>
             <div style={{ width: `${(m.valor / max) * 100}%`, minWidth: 3 }}>
-              <BarraPartes partes={m.partes} altura={14} />
+              <BarraEntrega entrega={{ entregue: m.valor - m.emExecucao, emExecucao: m.emExecucao }} altura={14} />
             </div>
             <div style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
               <span style={{ fontSize: 24, fontWeight: 600, color: 'var(--lima)' }}>{brl(m.valor)}</span>
@@ -247,7 +252,7 @@ export function InvestimentoMeios() {
           </div>
         ))}
       </div>
-      <LegendaPartes partes={(['comprovado', 'informado', 'noAr', 'sem'] as const).filter((k) => T[k] > 0)} style={{ position: 'absolute', left: MARGEM, top: 176 + porMeio.length * 74 + 18 }} />
+      {temExecucao && <LegendaEntrega style={{ position: 'absolute', left: MARGEM, top: 176 + porMeio.length * 74 + 18 }} />}
       <Nota style={{ position: 'absolute', left: MARGEM, top: 640, width: LARGURA_UTIL }}>
         Itens pagos dos planos aprovados, somados por meio. Um projeto com TV e jornal conta nos dois.{L.notaMeios ? ` ${L.notaMeios}` : ''}
       </Nota>
