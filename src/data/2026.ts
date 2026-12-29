@@ -32,7 +32,7 @@ export const levantamento2026: Levantamento = {
   periodo: 'Fevereiro a dezembro',
   notaNumeros:
     'Patrocínios e propostas fechados com veículos de sete estados da Amazônia Legal (Pará, Amazonas, Mato Grosso, Acre, Amapá, Rondônia e Roraima), de fevereiro a dezembro. Fora da região, só as telas da Eletromídia em São Paulo (R$ 16 mil).',
-  notaMeios: 'Mídia exterior junta painéis de LED, mobiliário urbano e aeroportos.',
+  notaMeios: 'Mídia exterior inclui painéis de LED, mobiliário urbano e aeroportos.',
   /**
    * Mídia exterior, os dois Diário do Pará lado a lado (para não confundir um
    * com o outro), os portais de Belém (O Liberal e Roma), Parintins, os dois do
@@ -88,7 +88,7 @@ export const levantamento2026: Levantamento = {
       ],
       visibilidade: '29 faces de mobiliário urbano em Belém, com 16 milhões de impactos estimados de abril a junho.',
       insight:
-        'Circuito de mobiliário urbano em Belém com custo por mil impactos na mediana dos fornecedores de rua: alcance amplo por um preço de mercado. O plano ficou só em Belém, apesar do "SP" no nome da proposta.',
+        'Circuito de mobiliário urbano em Belém com custo por mil impactos na mediana dos fornecedores de rua: alcance amplo por um preço de mercado.',
       recomendacao: 'recomendado',
       medidas: [
         // fluxo estimado do plano do projeto (29 faces)
@@ -135,7 +135,7 @@ export const levantamento2026: Levantamento = {
       ],
       visibilidade: 'Telas na sala VIP de Cuiabá e seis painéis nos aeroportos de Carajás e Marabá, com fluxo estimado de 104 mil passageiros em seis semanas.',
       insight:
-        'Presença nos aeroportos das regiões do agronegócio. Comparada só com outros aeroportos, a Gol tem custo por passageiro na faixa da mediana. Altamira estava na proposta e saiu do plano, sem custo.',
+        'Presença nos aeroportos das regiões do agronegócio, onde circula o público do Custeio Agrícola. Comparada só com outros aeroportos, a Gol tem custo por passageiro na faixa da mediana.',
       recomendacao: 'recomendado',
       medidas: [
         // fluxo estimado no período, por aeroporto: Cuiabá 24.924, Carajás 34.800 e Marabá

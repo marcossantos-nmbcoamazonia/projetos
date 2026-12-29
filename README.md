@@ -94,7 +94,7 @@ dividido pelo que custaria pagando a mediana do grupo nas mesmas quantidades
   10% do valor (Banzeiro, só a rádio) ou que não tem quantidade (só jornal).
 - **De onde vêm as quantidades**: planos (mídia exterior, TV e rádio), painel
   de controle da Cálix (2025), planilhas de veiculação, medição dos portais e
-  relatórios de entrega. O cartão diz qual em "quantidades:".
+  relatórios de entrega. A fonte é explicada uma vez, na nota do divisor (não vai em cada cartão).
 - **Escolhas**: a TV do Círio 2026 conta as 392 inserções entregues; o portal
   do Roma 2025, a medição de outubro (30,8 mil impressões); o Ultra OOH, a
   linha da Capital de Giro (11% do valor).

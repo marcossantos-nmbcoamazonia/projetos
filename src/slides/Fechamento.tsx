@@ -71,7 +71,7 @@ export function DivisorProjetos() {
         <LegendaCusto style={{ fontSize: 13 }} />
       </div>
       <Nota style={{ marginTop: 14, maxWidth: 760 }}>
-        Mediana do grupo: régua do deck Mídias contratadas 2026, a mesma para os dois anos; aeroportos comparados só com aeroportos. Na internet, os números vêm da medição dos portais e dos relatórios de entrega.
+        Os números de cada cartão vêm dos planos de mídia aprovados e dos painéis de controle das agências; na internet, da medição dos portais e dos relatórios de entrega. Mediana do grupo: o preço típico que o banco paga no mesmo tipo de mídia (régua do deck Mídias contratadas 2026); aeroportos só contra aeroportos.
       </Nota>
     </Divisor>
   )

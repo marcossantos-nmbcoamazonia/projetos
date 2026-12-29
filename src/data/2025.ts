@@ -31,7 +31,7 @@ export const levantamento2025: Levantamento = {
   periodo: 'Abril de 2025 a agosto de 2026',
   notaNumeros:
     'Patrocínios e projetos com veículos do Pará e do Amazonas, mais aeroportos em outros sete estados da Amazônia Legal. Fora da região, só a JCDecaux em Brasília (R$ 1,1 milhão).',
-  notaMeios: 'Mídia exterior junta mobiliário urbano e aeroportos.',
+  notaMeios: 'Mídia exterior inclui mobiliário urbano e aeroportos.',
   /**
    * Mídia exterior, Pará pela Cálix, o Grupo Liberal (o projeto anual sozinho,
    * no cartão largo), os dois projetos de TV da COP30 e, por fim, Banzeiro e

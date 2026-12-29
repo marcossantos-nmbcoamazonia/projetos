@@ -200,17 +200,17 @@ function Insight({ p, style }: { p: Projeto; style?: CSSProperties }) {
   )
 }
 
-/** Selo de recomendação e, à direita, de onde vêm as quantidades. */
+/**
+ * Selo de recomendação. A fonte das quantidades (plano, painel da agência,
+ * medição dos portais) não vai mais no cartão: o usuário achou a linha
+ * confusa e repetida (29/12/2026). Ela é explicada uma vez, no divisor.
+ */
 function Rodape({ p, style }: { p: Projeto; style?: CSSProperties }) {
-  const origens = [...new Set(leiturasCusto(p).map((l) => l.medida.origem))]
   return (
-    <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, ...style }}>
-      <span style={{ flexShrink: 0 }}>
-        <SeloRecomendacao tipo={p.recomendacao}>
-          <Editavel id={`projeto.${p.id}.recomendacao`} campo={`Recomendação · ${p.nome}`} padrao={RECOMENDACAO[p.recomendacao].rotulo} style={{ whiteSpace: 'nowrap' }} />
-        </SeloRecomendacao>
-      </span>
-      {origens.length > 0 && <span style={{ minWidth: 0, fontSize: 11.5, lineHeight: 1.35, color: TEXTO_FRACO, textAlign: 'right' }}>quantidades: {juntar(origens)}</span>}
+    <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', ...style }}>
+      <SeloRecomendacao tipo={p.recomendacao}>
+        <Editavel id={`projeto.${p.id}.recomendacao`} campo={`Recomendação · ${p.nome}`} padrao={RECOMENDACAO[p.recomendacao].rotulo} style={{ whiteSpace: 'nowrap' }} />
+      </SeloRecomendacao>
     </div>
   )
 }

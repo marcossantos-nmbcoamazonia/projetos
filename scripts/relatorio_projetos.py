@@ -51,7 +51,7 @@ CAMPOS = {
         campanhas='Capital de Giro (abril e maio).',
         periodo='08/04 a junho de 2026',
         bonif='Nenhuma no plano.',
-        fontes='Plano e controle dos projetos do 1º semestre; fotos de abril no relatório da Capital de Giro. O nome da proposta cita São Paulo; o plano é só de Belém.',
+        fontes='Plano e controle dos projetos do 1º semestre; fotos de abril no relatório da Capital de Giro.',
     ),
     'eletromidia': dict(
         grupo='Eletromídia',
@@ -64,8 +64,8 @@ CAMPOS = {
         grupo='Gol Mídia',
         campanhas='Capital de Giro (Cuiabá) e Agronegócio · Custeio Agrícola (Carajás e Marabá).',
         periodo='07/04 a 19/05/2026 (6 semanas)',
-        bonif='Nenhuma no plano. Altamira estava na proposta e saiu do plano, sem custo.',
-        fontes='Plano e controle dos projetos do 1º semestre; foto de Cuiabá no relatório da Capital de Giro.',
+        bonif='Nenhuma no plano.',
+        fontes='Plano e controle dos projetos do 1º semestre; foto de Cuiabá no relatório da Capital de Giro. Altamira estava na proposta inicial e saiu antes da compra: o valor pago já é só das três praças.',
     ),
     'projeto-diario': dict(
         grupo='Grupo RBA: Jornal Diário do Pará (pago); rádios 99 FM, Diário FM e Clube, RBATV, edição eletrônica, site e portal DOL (bonificação)',

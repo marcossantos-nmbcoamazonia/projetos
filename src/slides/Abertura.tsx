@@ -185,7 +185,7 @@ export function Entregas() {
             ? [{ rotulo: 'Em execução', valor: brl(E.emExecucao), detalhe: `${juntar(emExecucao.map((p) => p.nome))}, até o fim do período`, marca: COR_ENTREGA['em-execucao'] }]
             : []),
           { rotulo: 'Recomendados', valor: `${recomendados} de ${linhas.length}`, detalhe: 'veículos que cumpriram o contratado' },
-          ...(R.saldo > 0 ? [{ rotulo: 'Saldo', valor: brl(R.saldo), detalhe: `${comSaldo.length} projetos, usado nas campanhas seguintes` }] : []),
+          ...(R.saldo > 0 ? [{ rotulo: 'Saldo', valor: brl(R.saldo), detalhe: comSaldo.length === 1 ? '1 projeto, usado na campanha seguinte' : `${comSaldo.length} projetos, usados nas campanhas seguintes` }] : []),
         ]}
       />
       <Tabela
@@ -253,8 +253,8 @@ export function InvestimentoMeios() {
         ))}
       </div>
       {temExecucao && <LegendaEntrega style={{ position: 'absolute', left: MARGEM, top: 176 + porMeio.length * 74 + 18 }} />}
-      <Nota style={{ position: 'absolute', left: MARGEM, top: 640, width: LARGURA_UTIL }}>
-        Itens pagos dos planos aprovados, somados por meio. Um projeto com TV e jornal conta nos dois.{L.notaMeios ? ` ${L.notaMeios}` : ''}
+      <Nota style={{ position: 'absolute', left: MARGEM, top: 176 + porMeio.length * 74 + (temExecucao ? 54 : 28), width: LARGURA_UTIL, maxWidth: 980 }}>
+        Cada barra soma o que os projetos pagaram naquele meio, item por item dos planos aprovados; bonificações não entram. Um projeto que comprou mais de um meio (TV e jornal, por exemplo) aparece em cada barra só com a parte que pagou nela.{L.notaMeios ? ` ${L.notaMeios}` : ''}
       </Nota>
       <Assinatura periodo={String(L.ano)} secao={SECAO} />
     </Palco>
